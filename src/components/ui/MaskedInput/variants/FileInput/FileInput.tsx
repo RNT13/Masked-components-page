@@ -3,7 +3,11 @@
  *
  * Upload com preview, drag-and-drop e dois modos:  
  * - fileMode="local": o arquivo vai no submit do formulário  
- * - fileMode="cloudinary": sobe direto e devolve a URL  
+ * - fileMode="remote" (ou "cloudinary", legado): sobe via uploadHandler  
+ *
+ * Upload injetável:  
+ * - props.uploadHandler(file) => Promise<{ url: string }> — qualquer backend  
+ * - sem uploadHandler + cloudName/uploadPreset → fallback Cloudinary (retrocompatível)  
  *
  * Imagem de preview e notificações são injetáveis:  
  * - props.imageComponent ou <MaskedConfigProvider config={{ imageComponent }}>, fallback <img>  
@@ -12,13 +16,14 @@
 
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import type { ComponentType, CSSProperties, DragEvent } from 'react'
 
 import { useMaskedConfig } from '@/components/ui/MaskedConfigProvider'
+import { useMaskedTheme } from '@/styles/MaskedThemes/useMaskedTheme'
 
 import { ImageIcon } from '../../icons'
-import { ErrorDiv, InputLabel, MaskedInputContainer } from '../../MaskedInput.styles'
+import { ErrorDiv, HelperDiv, InputLabel, MaskedInputContainer } from '../../MaskedInput.styles'
 import { InputVariantMap } from '../../MaskedInput.types'
 import type { ImageComponentProps } from '../../MaskedInput.types'
 import { resolveInputTokens } from '../../inputTokens'
@@ -67,8 +72,29 @@ function matchesAccept(file: File, accept?: string): boolean {
   })
 }
 
+/** Fallback legado: upload direto ao Cloudinary (unsigned preset). */
+async function cloudinaryUpload(file: File, cloudName: string, uploadPreset: string) {
+  const fd = new FormData()
+  fd.append('file', file)
+  fd.append('upload_preset', uploadPreset)
+
+  const res = await fetch(`https://api.cloudinary.com/v1_1/${cloudName}/image/upload`, {
+    method: 'POST',
+    body: fd
+  })
+
+  if (!res.ok) throw new Error(`Falha no upload de "${file.name}"`)
+
+  const data = await res.json()
+  if (!data.secure_url) throw new Error(`Resposta inválida do upload para "${file.name}"`)
+
+  return { url: data.secure_url as string, publicId: data.public_id as string | undefined }
+}
+
 export function FileInput(props: Props) {
   const config = useMaskedConfig()
+  const theme = useMaskedTheme()
+  const uid = useId()
 
   const inputRef = useRef<HTMLInputElement | null>(null)
   const [previews, setPreviews] = useState<string[]>([])
@@ -80,6 +106,13 @@ export function FileInput(props: Props) {
   const hasError = props.touched && props.error
   const multiple = Boolean(props.multiple)
   const isSingleCard = !multiple
+
+  const inputId = props.id ?? uid
+  const helperId = `${inputId}-helper`
+  const describedBy =
+    [hasError ? `${inputId}-error` : null, props.helperText ? helperId : null]
+      .filter(Boolean)
+      .join(' ') || undefined
 
   const existingValue = Array.isArray(props.value) ? props.value[0] : props.value
   const hasNewSelection = previews.length > 0
@@ -98,7 +131,7 @@ export function FileInput(props: Props) {
   const ImageComponent: ComponentType<ImageComponentProps> | undefined =
     props.imageComponent ?? config.imageComponent
   const renderImage = (src: string, alt: string, style?: CSSProperties) =>
-    ImageComponent ? (
+    !src ? null : ImageComponent ? (
       <ImageComponent src={src} alt={alt} fill style={style} />
     ) : (
       // Fallback agnóstico de framework; em Next, injete next/image via imageComponent.
@@ -142,9 +175,12 @@ export function FileInput(props: Props) {
     const files = validateFiles(Array.from(filesList))
     if (files.length === 0) return
 
-    const urls = files.map((f) => URL.createObjectURL(f))
+    const canPreview = typeof URL.createObjectURL === 'function'
+    const urls = files.map((f) => (canPreview ? URL.createObjectURL(f) : ''))
 
-    prev.current.forEach(URL.revokeObjectURL)
+    if (typeof URL.revokeObjectURL === 'function') {
+      prev.current.forEach((url) => url && URL.revokeObjectURL(url))
+    }
     prev.current = urls
 
     setPreviews(urls)
@@ -157,13 +193,22 @@ export function FileInput(props: Props) {
       return
     }
 
-    uploadToCloudinary(files)
+    uploadFiles(files)
   }
 
-  async function uploadToCloudinary(files: File[]) {
-    if (!props.uploadPreset || !props.cloudName) {
+  async function uploadFiles(files: File[]) {
+    // Handler injetável tem precedência; Cloudinary é o fallback legado.
+    const handler =
+      props.uploadHandler ??
+      (props.cloudName && props.uploadPreset
+        ? (file: File) =>
+            cloudinaryUpload(file, props.cloudName as string, props.uploadPreset as string)
+        : undefined)
+
+    if (!handler) {
       notifyError(
-        props.uploadConfigMessage ?? 'Configuração de upload ausente (cloudName/uploadPreset)'
+        props.uploadConfigMessage ??
+          'Configuração de upload ausente (passe uploadHandler ou cloudName/uploadPreset)'
       )
       return
     }
@@ -172,33 +217,11 @@ export function FileInput(props: Props) {
     props.onUploadingChange?.(true)
 
     try {
-      const results = await Promise.allSettled(
-        files.map(async (file) => {
-          const fd = new FormData()
-          fd.append('file', file)
-          fd.append('upload_preset', props.uploadPreset as string)
-
-          const res = await fetch(
-            `https://api.cloudinary.com/v1_1/${props.cloudName}/image/upload`,
-            { method: 'POST', body: fd }
-          )
-
-          if (!res.ok) {
-            throw new Error(`Falha no upload de "${file.name}"`)
-          }
-
-          const data = await res.json()
-          if (!data.secure_url) {
-            throw new Error(`Resposta inválida do Cloudinary para "${file.name}"`)
-          }
-
-          return data.secure_url as string
-        })
-      )
+      const results = await Promise.allSettled(files.map((file) => handler(file)))
 
       const uploaded = results
-        .filter((r): r is PromiseFulfilledResult<string> => r.status === 'fulfilled')
-        .map((r) => r.value)
+        .filter((r): r is PromiseFulfilledResult<{ url: string }> => r.status === 'fulfilled')
+        .map((r) => r.value.url)
 
       const failedCount = results.length - uploaded.length
       if (failedCount > 0) {
@@ -222,7 +245,9 @@ export function FileInput(props: Props) {
   }
 
   function handleRemove() {
-    prev.current.forEach(URL.revokeObjectURL)
+    if (typeof URL.revokeObjectURL === 'function') {
+      prev.current.forEach((url) => url && URL.revokeObjectURL(url))
+    }
     prev.current = []
     setPreviews([])
     setFileNames([])
@@ -239,7 +264,11 @@ export function FileInput(props: Props) {
   }
 
   useEffect(() => {
-    return () => prev.current.forEach(URL.revokeObjectURL)
+    return () => {
+      if (typeof URL.revokeObjectURL === 'function') {
+        prev.current.forEach((url) => url && URL.revokeObjectURL(url))
+      }
+    }
   }, [])
 
   const busy = isUploading || props.disabled
@@ -249,14 +278,15 @@ export function FileInput(props: Props) {
       $variant="file"
       $radius={props.radius}
       style={{
-        ...resolveInputTokens({ colorTheme: props.colorTheme, tokens: props.tokens }),
+        ...resolveInputTokens({ colorTheme: props.colorTheme, tokens: props.tokens }, theme),
         ...props.containerStyle
       }}
     >
       <input
         ref={inputRef}
-        id={props.id}
+        id={inputId}
         type="file"
+        aria-describedby={describedBy}
         hidden
         accept={props.accept}
         multiple={multiple}
@@ -268,7 +298,7 @@ export function FileInput(props: Props) {
       />
 
       {props.label && (
-        <InputLabel htmlFor={props.id} $required={props.required}>
+        <InputLabel htmlFor={inputId} $required={props.required}>
           {props.icon}
           <span>{props.label}</span>
         </InputLabel>
@@ -291,7 +321,12 @@ export function FileInput(props: Props) {
           </FileCardPreviewBox>
 
           <FileCardFooter>
-            <FileTrigger type="button" onClick={() => inputRef.current?.click()} disabled={busy}>
+            <FileTrigger
+              type="button"
+              onClick={() => inputRef.current?.click()}
+              disabled={busy}
+              aria-describedby={describedBy}
+            >
               {isUploading
                 ? (props.uploadingLabel ?? 'Enviando...')
                 : (props.chooseFileLabel ?? 'Escolher arquivo')}
@@ -309,7 +344,12 @@ export function FileInput(props: Props) {
         </FileCard>
       ) : (
         <>
-          <FileTrigger type="button" onClick={() => inputRef.current?.click()} disabled={busy}>
+          <FileTrigger
+            type="button"
+            onClick={() => inputRef.current?.click()}
+            disabled={busy}
+            aria-describedby={describedBy}
+          >
             {isUploading
               ? (props.uploadingLabel ?? 'Enviando...')
               : (props.selectFilesLabel ?? 'Selecionar arquivos')}
@@ -327,7 +367,8 @@ export function FileInput(props: Props) {
         </>
       )}
 
-      {hasError && <ErrorDiv id={`${props.id}-error`}>{props.error}</ErrorDiv>}
+      {hasError && <ErrorDiv id={`${inputId}-error`}>{props.error}</ErrorDiv>}
+      {props.helperText && <HelperDiv id={helperId}>{props.helperText}</HelperDiv>}
     </MaskedInputContainer>
   )
 }

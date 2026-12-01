@@ -1,17 +1,17 @@
 'use client'
 
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react'
-import { createPortal } from 'react-dom'
+import { useEffect, useRef, useState, type CSSProperties } from 'react'
 
-import { maskedTheme } from '@/styles/MaskedThemes/MaskedThemes'
+import { useMaskedTheme } from '@/styles/MaskedThemes/useMaskedTheme'
 import { resolveColorTheme } from '@/styles/MaskedThemes/ColorThemes'
 import { readableTextOn } from '@/utils/masked-utils'
+import { useEscapeKey } from '@/hooks/masked-primitives/useEscapeKey'
+import { useFocusTrap } from '@/hooks/masked-primitives/useFocusTrap'
+import { useLockBodyScroll } from '@/hooks/masked-primitives/useLockBodyScroll'
+import { Portal } from '@/hooks/masked-primitives/Portal'
 
 import { DrawerOverlay, DrawerPanel } from './MaskedDrawer.styles'
 import type { MaskedDrawerProps, DrawerSide } from './MaskedDrawer.types'
-
-const FOCUSABLE =
-  'a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])'
 
 const EXIT_MS = 600
 
@@ -25,8 +25,10 @@ export function MaskedDrawer({
   overlay = true,
   overlayBlur = false,
   transition = 'slide',
-  zIndex = maskedTheme.zIndex.modal,
+  zIndex,
   closeOnEscape = true,
+  ariaLabel,
+  ariaLabelledBy,
   lockScroll = true,
   portal = true,
   colorTheme,
@@ -34,14 +36,9 @@ export function MaskedDrawer({
   className,
   style
 }: MaskedDrawerProps) {
+  const theme = useMaskedTheme()
+  const resolvedZIndex = zIndex ?? theme.zIndex.modal
   const panelRef = useRef<HTMLDivElement>(null)
-
-  /* onClose via ref: trocar a callback não re-executa o efeito de foco */
-  const onCloseRef = useRef(onClose)
-
-  useEffect(() => {
-    onCloseRef.current = onClose
-  }, [onClose])
 
   /*
    * Mantém o painel visível durante a animação de saída.
@@ -66,12 +63,6 @@ export function MaskedDrawer({
       window.clearTimeout(timeout)
     }
   }, [isOpen])
-
-  const mounted = useSyncExternalStore(
-    () => () => {},
-    () => true, // client
-    () => false // server
-  )
 
   /*
    * Lado exibido + abertura interna:
@@ -108,67 +99,20 @@ export function MaskedDrawer({
     return () => cancelAnimationFrame(raf)
   }, [isOpen, side, shownSide])
 
-  // Escape + focus inicial + focus trap
-  useEffect(() => {
-    if (!open) return
+  // Escape acompanha o estado semântico, sem esperar o rAF de abertura.
+  useEscapeKey(isOpen && closeOnEscape, onClose)
 
-    const panel = panelRef.current
-    const prevActive = document.activeElement as HTMLElement | null
-
-    panel?.querySelector<HTMLElement>(FOCUSABLE)?.focus()
-
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && closeOnEscape) {
-        onCloseRef.current()
-        return
-      }
-
-      if (e.key !== 'Tab' || !panel) return
-
-      const items = [...panel.querySelectorAll<HTMLElement>(FOCUSABLE)]
-
-      if (items.length === 0) {
-        e.preventDefault()
-        return
-      }
-
-      const first = items[0]
-      const last = items[items.length - 1]
-
-      if (e.shiftKey && document.activeElement === first) {
-        e.preventDefault()
-        last.focus()
-      } else if (!e.shiftKey && document.activeElement === last) {
-        e.preventDefault()
-        first.focus()
-      }
-    }
-
-    document.addEventListener('keydown', onKeyDown)
-
-    return () => {
-      document.removeEventListener('keydown', onKeyDown)
-      prevActive?.focus?.()
-    }
-  }, [open, closeOnEscape])
+  // Focus trap: o painel precisa estar visível.
+  useFocusTrap(panelRef, open)
 
   // Scroll lock
-  useEffect(() => {
-    if (!open || !lockScroll) return
-
-    const prev = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
-
-    return () => {
-      document.body.style.overflow = prev
-    }
-  }, [open, lockScroll])
+  useLockBodyScroll(open && lockScroll)
 
   const isHorizontal = shownSide === 'left' || shownSide === 'right'
   const size = isHorizontal ? width : height
   const fallback = isHorizontal ? '280px' : '60dvh'
 
-  const themeVars = resolveColorTheme(colorTheme, maskedTheme)
+  const themeVars = resolveColorTheme(colorTheme, theme)
 
   const vars = {
     ...(themeVars?.base
@@ -187,10 +131,10 @@ export function MaskedDrawer({
         <DrawerOverlay
           $isOpen={open}
           $blur={overlayBlur}
-          $zIndex={zIndex}
+          $zIndex={resolvedZIndex}
           style={vars}
           aria-hidden="true"
-          onClick={() => onCloseRef.current()}
+          onClick={onClose}
         />
       )}
 
@@ -200,12 +144,14 @@ export function MaskedDrawer({
         aria-modal="true"
         aria-hidden={!open}
         inert={!open}
+        aria-label={ariaLabel}
+        aria-labelledby={ariaLabelledBy}
         $side={shownSide}
         $isOpen={open}
         $size={size}
         $fallback={fallback}
         $transition={transition}
-        $zIndex={zIndex}
+        $zIndex={resolvedZIndex}
         className={className}
         style={{ ...vars, ...style, ...(!visible ? { transition: 'none' } : {}) }}
       >
@@ -214,7 +160,5 @@ export function MaskedDrawer({
     </>
   )
 
-  if (!portal || !mounted) return content
-
-  return createPortal(content, document.body)
+  return <Portal enabled={portal}>{content}</Portal>
 }

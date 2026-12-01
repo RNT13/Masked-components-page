@@ -1,27 +1,6 @@
-'use client'
-
 import { useCallback, useMemo, useState } from 'react'
-
-export type DateFilterKey = 'all' | 'today' | 'upcoming' | 'past'
-export type SortDirection = 'asc' | 'desc'
-export type SortValueType = 'string' | 'number' | 'date'
-
-export type SortOption = {
-  key: string
-  label: string
-  field: string
-  direction?: SortDirection
-  type?: SortValueType
-}
-
-/** Remove acentos, baixa a caixa e faz trim — ideal para busca/comparação. */
-function normalizeText(value: unknown): string {
-  return String(value ?? '')
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .toLowerCase()
-    .trim()
-}
+import { normalizeText } from '@/utils/masked-utils'
+import type { DateFilterKey, SortOption, SortValueType } from '@/components/ui/MaskedInput/MaskedInput.types'
 
 /** Data LOCAL de hoje em "YYYY-MM-DD" (toISOString() usaria UTC e erraria o dia à noite no Brasil). */
 function getLocalToday(now: Date = new Date()): string {
