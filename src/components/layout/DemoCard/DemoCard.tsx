@@ -2,8 +2,9 @@
 
 import type { ReactNode } from 'react'
 import { CodeBlock } from '../CodeBlock/CodeBlock'
-import { Card, CardDescription, CardTitle, Preview, Split } from './DemoCard.styles'
+import { Preview, Split } from './DemoCard.styles'
 import { MaskedAnimation } from '@/styles/MaskedAnimations/MaskedAnimation'
+import { MaskedCards } from '@/components/ui/MaskedCards/MaskedCards'
 
 type DemoCardProps = {
   title: string
@@ -17,13 +18,7 @@ type DemoCardProps = {
 
 export function DemoCard({ title, description, code, codeTitle, stacked, children }: DemoCardProps) {
   return (
-    <Card>
-      <MaskedAnimation variant="revealSkewSlide" trigger="scroll" once>
-        <CardTitle>{title}</CardTitle>
-      </MaskedAnimation>
-      <MaskedAnimation variant="revealSkewSlide" trigger="scroll" once delay={0.3}>
-        {description && <CardDescription>{description}</CardDescription>}
-      </MaskedAnimation>
+    <MaskedCards $variant="feature" title={title} description={description} appearance="elevated" fullWidth>
       <Split $stacked={stacked}>
         <MaskedAnimation variant="revealRotateSoftDrop" trigger="scroll" once delay={0.4}>
           <Preview>{children}</Preview>
@@ -32,6 +27,6 @@ export function DemoCard({ title, description, code, codeTitle, stacked, childre
           <CodeBlock title={codeTitle ?? title} code={code} />
         </MaskedAnimation>
       </Split>
-    </Card>
+    </MaskedCards>
   )
 }

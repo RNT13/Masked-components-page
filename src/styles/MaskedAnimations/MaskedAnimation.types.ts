@@ -16,6 +16,13 @@ export type MaskedAnimationProps = {
   threshold?: number
   width?: string
   as?: React.ElementType
+
+  /**
+   * Renderiza como <span> inline-block — use dentro de slots de texto
+   * (title/description de MaskedSection, MaskedHero, etc.) para não
+   * violar o HTML (<div> dentro de <p>/<h*> causa hydration error).
+   */
+  inline?: boolean
 }
 
 /* ----- Aliases depreciados (remover na 3.0) ----- */

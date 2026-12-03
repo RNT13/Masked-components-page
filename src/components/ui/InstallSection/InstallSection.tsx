@@ -1,16 +1,15 @@
 'use client'
 
 import { CodeBlock } from '@/components/layout/CodeBlock/CodeBlock'
-import { Tabs, type TabItem } from '@/components/layout/Tabs/Tabs'
-import { TitleH2 } from '@/styles/globalStyles'
+import { MaskedSection } from '@/components/ui/MaskedSection/MaskedSection'
+import { MaskedStack } from '@/components/ui/MaskedStack/MaskedStack'
 import { MaskedAnimation } from '@/styles/MaskedAnimations/MaskedAnimation'
-import BaseDiv from '../BaseDiv/BaseDiv'
-import BaseSection from '../BaseSection/BaseSection'
 import {
   InstallSectionContainer,
   InstallSectionContent,
   SectionLabel
 } from './InstallSection.styles'
+import { MaskedTabs } from '../MaskedTabs/MaskedTabs'
 
 const RUNNERS = [
   { id: 'install-npx', label: 'npx', run: 'npx' },
@@ -21,12 +20,11 @@ const RUNNERS = [
 
 const CLI = 'masked-components'
 
-const ITEMS: TabItem[] = RUNNERS.map(({ id, label, run }) => ({
+const ITEMS = RUNNERS.map(({ id, label, run }) => ({
   id,
   label,
-  panel: (
+  content: (
     <InstallSectionContent>
-
       <MaskedAnimation variant="revealGlideLeft" trigger="scroll" once delay={0.3}>
         <CodeBlock title="Pick components interactively" code={`${run} ${CLI}`} />
       </MaskedAnimation>
@@ -45,25 +43,32 @@ const ITEMS: TabItem[] = RUNNERS.map(({ id, label, run }) => ({
         />
       </MaskedAnimation>
     </InstallSectionContent>
-
   )
 }))
 
 export default function InstallSection() {
   return (
-    <BaseSection id="install">
-      <BaseDiv>
-        <MaskedAnimation variant="revealGlideLeft" trigger="scroll" once>
-          <TitleH2>Installation</TitleH2>
+    <MaskedSection
+      id="install"
+      contained={false}
+      title={
+        <MaskedAnimation inline variant="revealGlideLeft" trigger="scroll" once>
+          Installation
+        </MaskedAnimation>
+      }
+      description={
+        <MaskedAnimation inline variant="revealGlideLeft" trigger="scroll" once>
           <SectionLabel>Copy-in components: the files become yours</SectionLabel>
         </MaskedAnimation>
-
+      }
+    >
+      <MaskedStack>
         <MaskedAnimation variant="revealGlideLeft" trigger="scroll" once delay={0.2}>
           <InstallSectionContainer>
-            <Tabs items={ITEMS} ariaLabel="Package manager" />
+            <MaskedTabs items={ITEMS} />
           </InstallSectionContainer>
         </MaskedAnimation>
-      </BaseDiv>
-    </BaseSection>
+      </MaskedStack>
+    </MaskedSection>
   )
 }

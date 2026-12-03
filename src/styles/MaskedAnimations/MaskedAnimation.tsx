@@ -47,10 +47,18 @@ type ContainerProps = {
   $isOn?: boolean
   $isControlled?: boolean
   $width?: string
+  $inline?: boolean
 }
 
 const Container = styled.div<ContainerProps>`
   width: ${({ $width }) => $width ?? '100%'};
+
+  ${({ $inline }) =>
+    $inline &&
+    css`
+      display: inline-block;
+      width: auto;
+    `}
 
   ${({ $isControlled, $isOn }) =>
     $isControlled &&
@@ -96,7 +104,8 @@ export function MaskedAnimation({
   threshold,
   once,
   width,
-  as
+  as,
+  inline
 }: MAnimationProps) {
   const scroll = useScrollTrigger(threshold, once)
   const animationCSS = animationRegistry[animation]
@@ -128,10 +137,11 @@ export function MaskedAnimation({
 
   return (
     <Container
-      as={as}
+      as={as ?? (inline ? 'span' : undefined)}
       ref={ref}
       $delay={delay}
       $width={width}
+      $inline={inline}
       $position={position}
       $hidden={!active && trigger === 'scroll'}
       $animationCSS={isStateAnimation ? animationCSS : active ? animationCSS : undefined}

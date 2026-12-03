@@ -8,21 +8,27 @@ jest.mock('@/styles/MaskedAnimations/AnimationProvider', () => ({
 }))
 
 describe('Header', () => {
-  it('should render the logo', () => {
+  it('should render the brand', () => {
     renderWithProviders(<Header />)
 
-    expect(screen.getByText('Masked Components')).toBeInTheDocument()
+    expect(screen.getAllByText('Masked Components').length).toBeGreaterThan(0)
+  })
+
+  it('should render the install link', () => {
+    renderWithProviders(<Header />)
+
+    expect(screen.getAllByRole('link', { name: /install/i }).length).toBeGreaterThan(0)
   })
 
   it('should render the GitHub link', () => {
     renderWithProviders(<Header />)
 
-    expect(screen.getByRole('link', { name: 'See on GitHub' })).toBeInTheDocument()
+    expect(screen.getAllByRole('link', { name: /github/i }).length).toBeGreaterThan(0)
   })
 
   it('should render the theme switcher', () => {
     renderWithProviders(<Header />)
 
-    expect(screen.getByRole('button', { name: /current theme:/i })).toBeInTheDocument()
+    expect(screen.getAllByRole('button', { name: /theme default/i }).length).toBeGreaterThan(0)
   })
 })

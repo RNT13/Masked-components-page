@@ -1,8 +1,8 @@
 'use client'
 
-import type { ReactNode } from 'react'
+import { MaskedSection } from '@/components/ui/MaskedSection/MaskedSection'
 import { MaskedAnimation } from '@/styles/MaskedAnimations/MaskedAnimation'
-import { Shell, ShellHeader, ShellTitle, ShellDescription, ShellBody } from './SectionShell.styles'
+import type { ReactNode } from 'react'
 
 type SectionShellProps = {
   id: string
@@ -13,16 +13,23 @@ type SectionShellProps = {
 
 export function SectionShell({ id, title, description, children }: SectionShellProps) {
   return (
-    <Shell id={id}>
-      <MaskedAnimation variant="revealFadeInUp" trigger="scroll" once>
-        <ShellHeader>
-          <MaskedAnimation variant="revealZoomSnap" trigger="scroll" once>
-            <ShellTitle>{title}</ShellTitle>
+    <MaskedSection
+      id={id}
+      contained={false}
+      title={
+        <MaskedAnimation inline as="span" variant="revealGlideUp" trigger="scroll" once>
+          {title}
+        </MaskedAnimation>
+      }
+      description={
+        description ? (
+          <MaskedAnimation inline as="span" variant="revealGlideUp" trigger="scroll" once delay={0.1}>
+            {description}
           </MaskedAnimation>
-          {description && <ShellDescription>{description}</ShellDescription>}
-        </ShellHeader>
-      </MaskedAnimation>
-      <ShellBody>{children}</ShellBody>
-    </Shell>
+        ) : undefined
+      }
+    >
+      {children}
+    </MaskedSection>
   )
 }

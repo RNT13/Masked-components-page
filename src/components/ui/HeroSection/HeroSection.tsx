@@ -2,18 +2,11 @@
 
 import { useCallback, useRef, useState } from 'react'
 import { FiCheck, FiCopy, FiTerminal } from 'react-icons/fi'
+import { STATS } from '@/components/layout/data/catalog'
+import { MaskedHero } from '@/components/ui/MaskedHero/MaskedHero'
 import { toast } from '@/components/ui/MaskedToaster/toast'
 import { MaskedAnimation } from '@/styles/MaskedAnimations/MaskedAnimation'
-import {
-  FlagChip,
-  FlagRow,
-  HeroContent,
-  HeroHeadline,
-  HeroNote,
-  HeroSectionContainer,
-  HeroSub,
-  InstallCommand
-} from './HeroSection.styles'
+import { FlagChip, FlagRow, HeroNote, InstallCommand } from './HeroSection.styles'
 
 const COMMAND = 'npx masked-components'
 
@@ -42,7 +35,7 @@ async function copyCommand(): Promise<boolean> {
   }
 }
 
-export function HeroSection() {
+export default function HeroSection() {
   const [copied, setCopied] = useState(false)
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
 
@@ -59,23 +52,22 @@ export function HeroSection() {
   }, [])
 
   return (
-    <HeroSectionContainer>
-      <HeroContent>
-        <MaskedAnimation variant="revealGlideUp" trigger="mount">
-          <HeroHeadline>
-            Polymorphic components, <span>copied into your project</span>
-          </HeroHeadline>
+    <MaskedHero
+      variant="centered"
+      title={
+        <MaskedAnimation inline variant="revealGlideUp" trigger="mount">
+          Polymorphic components, <span>copied into your project</span>
         </MaskedAnimation>
-
-        <MaskedAnimation variant="revealGlideUp" trigger="mount" delay={0.1} position="center">
-          <HeroSub>
-            Buttons, inputs, cards, overlays, toasts, animations and a theme engine. One command
-            copies the source into your app: you own the code, and React is the only runtime
-            requirement besides styled-components.
-          </HeroSub>
+      }
+      description={
+        <MaskedAnimation inline variant="revealGlideUp" trigger="mount" delay={0.1} position="center">
+          Buttons, inputs, cards, overlays, toasts, animations and a theme engine. One command
+          copies the source into your app: you own the code, and React is the only runtime
+          requirement besides styled-components.
         </MaskedAnimation>
-
-        <MaskedAnimation variant="revealGlideUp" trigger="mount" delay={0.2} position="center">
+      }
+      actions={
+        <MaskedAnimation inline variant="revealGlideUp" trigger="mount" delay={0.2} position="center">
           <InstallCommand
             type="button"
             onClick={handleCopy}
@@ -87,24 +79,32 @@ export function HeroSection() {
             {copied ? <FiCheck aria-hidden data-check /> : <FiCopy aria-hidden />}
           </InstallCommand>
         </MaskedAnimation>
+      }
+    >
+      <MaskedAnimation variant="revealGlideUp" trigger="mount" delay={0.3} position="center">
+        <FlagRow aria-label="CLI flags">
+          {FLAGS.map((flag) => (
+            <FlagChip key={flag}>{flag}</FlagChip>
+          ))}
+        </FlagRow>
+      </MaskedAnimation>
 
-        <MaskedAnimation variant="revealGlideUp" trigger="mount" delay={0.3} position="center">
-          <FlagRow aria-label="CLI flags">
-            {FLAGS.map((flag) => (
-              <FlagChip key={flag}>{flag}</FlagChip>
-            ))}
-          </FlagRow>
-        </MaskedAnimation>
+      <MaskedAnimation variant="revealGlideUp" trigger="mount" delay={0.4} position="center">
+        <HeroNote>
+          Detects Next.js, Vite and CRA, your package manager and TypeScript. Resolves internal
+          dependencies, rewrites <code>@/</code> imports when needed, and never overwrites your
+          edits without <code>--force</code>. Destinations are configurable in{' '}
+          <code>masked.config.json</code>.
+        </HeroNote>
+      </MaskedAnimation>
 
-        <MaskedAnimation variant="revealGlideUp" trigger="mount" delay={0.4} position="center">
-          <HeroNote>
-            Detects Next.js, Vite and CRA, your package manager and TypeScript. Resolves internal
-            dependencies, rewrites <code>@/</code> imports when needed, and never overwrites your
-            edits without <code>--force</code>. Destinations are configurable in{' '}
-            <code>masked.config.json</code>.
-          </HeroNote>
-        </MaskedAnimation>
-      </HeroContent>
-    </HeroSectionContainer>
+      <MaskedAnimation variant="revealFadeInUp" trigger="mount" delay={0.1} position="center">
+        <HeroNote>
+          {STATS.packages} installable packages: {STATS.buttonVariants} button variants,{' '}
+          {STATS.inputVariants} inputs, {STATS.cardVariants} cards, {STATS.animations} animations
+          and {STATS.themes} themes.
+        </HeroNote>
+      </MaskedAnimation>
+    </MaskedHero>
   )
 }

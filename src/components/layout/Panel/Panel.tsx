@@ -1,7 +1,7 @@
 'use client'
 
+import { MaskedCards } from '@/components/ui/MaskedCards/MaskedCards'
 import type { ReactNode } from 'react'
-import { PanelRoot, PanelHeader, PanelTitle, PanelBody } from './Panel.styles'
 
 type PanelProps = {
   title?: string
@@ -13,14 +13,15 @@ type PanelProps = {
 
 export function Panel({ title, actions, children, elevated, className }: PanelProps) {
   return (
-    <PanelRoot $elevated={elevated} className={className}>
-      {(title || actions) && (
-        <PanelHeader>
-          {title && <PanelTitle>{title}</PanelTitle>}
-          {actions}
-        </PanelHeader>
-      )}
-      <PanelBody>{children}</PanelBody>
-    </PanelRoot>
+    <MaskedCards
+      $variant="feature"
+      title={title ?? ''}
+      action={actions}
+      appearance={elevated ? 'elevated' : 'outlined'}
+      fullWidth
+      className={className}
+    >
+      {children}
+    </MaskedCards>
   )
 }
