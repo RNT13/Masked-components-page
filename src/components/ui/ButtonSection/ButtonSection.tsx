@@ -5,6 +5,7 @@ import { BsStar } from 'react-icons/bs'
 
 import { DemoCard } from '@/components/layout/DemoCard/DemoCard'
 import { DemoStack, InfoNote, PreviewRow } from '@/components/layout/DemoCard/DemoCard.styles'
+import { MaskedSection } from '@/components/ui/MaskedSection/MaskedSection'
 import { maskedTheme } from '@/styles/MaskedThemes/MaskedThemes'
 import { readableTextOn } from '@/utils/masked-utils'
 import { MaskedButton } from '../MaskedButton/MaskedButton'
@@ -180,174 +181,191 @@ export function ButtonSection() {
   const currentPr = PR_OPTIONS.find((o) => o.value === pr) ?? PR_OPTIONS[0]
 
   return (
-    <DemoStack>
-      <MaskedAnimation variant="revealGlideLeft" trigger="scroll" once>
-        <InfoNote>
-          One component, twelve variants: plain buttons, form fields (toggle, checkbox, switch,
-          radio), a split button and segmented groups. Click anything to see the feedback.
-          {lastClicked && <strong> · Last: {lastClicked}</strong>}
-        </InfoNote>
-      </MaskedAnimation>
+    <MaskedSection
+      id="buttons"
+      contained={false}
+      title={
+        <MaskedAnimation inline variant="revealGlideRight" trigger="always" delay={0.1}>
+          <span>Masked Buttons</span>
+        </MaskedAnimation>
+      }
+      description={
+        <MaskedAnimation inline variant="revealGlideRight" trigger="always" delay={0.2}>
+          <span>
+            Twelve variants — plain buttons, field variants (toggle, checkbox, switch, radio), split button and segmented groups.
+          </span>
+        </MaskedAnimation>
+      }
+    >
+      <DemoStack>
+        <MaskedAnimation variant="revealGlideRight" trigger="scroll" delay={0.3}>
+          <InfoNote>
+            One component, twelve variants: plain buttons, form fields (toggle, checkbox, switch,
+            radio), a split button and segmented groups. Click anything to see the feedback.
+            {lastClicked && <strong> · Last: {lastClicked}</strong>}
+          </InfoNote>
+        </MaskedAnimation>
 
-      <DemoCard title="Variants" code={variantsCode}>
-        <PreviewRow>
-          <MaskedButton variant="default" onClick={click('default')}>Default</MaskedButton>
-          <MaskedButton variant="outline" onClick={click('outline')}>Outline</MaskedButton>
-          <MaskedButton variant="ghost" onClick={click('ghost')}>Ghost</MaskedButton>
-          <MaskedButton variant="link" onClick={click('link')}>Link</MaskedButton>
-          <MaskedButton variant="gradient" onClick={click('gradient')}>Gradient</MaskedButton>
-          <MaskedButton variant="neon" onClick={click('neon')}>Neon</MaskedButton>
-          <MaskedButton variant="soft" onClick={click('soft')}>Soft</MaskedButton>
-        </PreviewRow>
-      </DemoCard>
+        <DemoCard title="Variants" code={variantsCode}>
+          <PreviewRow>
+            <MaskedButton variant="default" onClick={click('default')}>Default</MaskedButton>
+            <MaskedButton variant="outline" onClick={click('outline')}>Outline</MaskedButton>
+            <MaskedButton variant="ghost" onClick={click('ghost')}>Ghost</MaskedButton>
+            <MaskedButton variant="link" onClick={click('link')}>Link</MaskedButton>
+            <MaskedButton variant="gradient" onClick={click('gradient')}>Gradient</MaskedButton>
+            <MaskedButton variant="neon" onClick={click('neon')}>Neon</MaskedButton>
+            <MaskedButton variant="soft" onClick={click('soft')}>Soft</MaskedButton>
+          </PreviewRow>
+        </DemoCard>
 
-      <DemoCard
-        title="Colors"
-        description="Pick a palette (colorTheme) or any custom color (tokens). It applies to the filled variants and to the field variants."
-        code={colorsCode}
-      >
-        <SwatchRow role="group" aria-label="Button color">
-          {COLORS.map((c) => (
-            <Swatch
-              key={c.id}
-              type="button"
-              $color={c.swatch}
-              $active={!custom && colorKey === c.id}
-              aria-pressed={!custom && colorKey === c.id}
-              aria-label={c.label}
-              title={c.label}
-              onClick={() => {
-                setColorKey(c.id)
-                setCustom(null)
+        <DemoCard
+          title="Colors"
+          description="Pick a palette (colorTheme) or any custom color (tokens). It applies to the filled variants and to the field variants."
+          code={colorsCode}
+        >
+          <SwatchRow role="group" aria-label="Button color">
+            {COLORS.map((c) => (
+              <Swatch
+                key={c.id}
+                type="button"
+                $color={c.swatch}
+                $active={!custom && colorKey === c.id}
+                aria-pressed={!custom && colorKey === c.id}
+                aria-label={c.label}
+                title={c.label}
+                onClick={() => {
+                  setColorKey(c.id)
+                  setCustom(null)
+                }}
+              />
+            ))}
+            <CustomColor>
+              <input
+                type="color"
+                value={custom ?? '#7c3aed'}
+                onChange={(e) => setCustom(e.target.value)}
+                aria-label="Custom color"
+              />
+              Custom
+            </CustomColor>
+          </SwatchRow>
+
+          <PreviewRow>
+            <MaskedButton variant="default" {...themeProps} onClick={click('color: default')}>
+              Default
+            </MaskedButton>
+            <MaskedButton variant="gradient" {...themeProps} onClick={click('color: gradient')}>
+              Gradient
+            </MaskedButton>
+            <MaskedButton variant="neon" {...themeProps} onClick={click('color: neon')}>
+              Neon
+            </MaskedButton>
+          </PreviewRow>
+          <PreviewRow>
+            <MaskedButton variant="toggle" toggleLabel="Toggle" defaultChecked {...themeProps} />
+            <MaskedButton variant="switch" switchLabel="Switch" defaultChecked {...themeProps} />
+            <MaskedButton variant="checkbox" checkboxLabel="Checkbox" defaultChecked {...themeProps} />
+            <MaskedButton variant="radio" radioLabel="Radio" defaultChecked deselectable {...themeProps} />
+          </PreviewRow>
+        </DemoCard>
+
+        <DemoCard title="Split button" code={splitCode}>
+          <PreviewRow>
+            <MaskedButton
+              variant="split"
+              colorTheme="baseGreen"
+              options={PR_OPTIONS}
+              selectedValue={pr}
+              onOptionSelect={setPr}
+              menuLabel="More pull request options"
+              onClick={click(`split: ${pr}`)}
+            >
+              {currentPr.label}
+            </MaskedButton>
+          </PreviewRow>
+        </DemoCard>
+
+        <DemoCard title="States & shapes" code={statesCode}>
+          <PreviewRow>
+            <MaskedButton variant="default" state="loading">Saving...</MaskedButton>
+            <MaskedButton
+              variant="default"
+              shape="circle"
+              leftIcon={<BsStar />}
+              ariaLabel="Favorite"
+              onClick={click('circle icon')}
+            />
+            <MaskedButton
+              variant="outline"
+              shape="square"
+              leftIcon={<BsStar />}
+              ariaLabel="Favorite"
+              onClick={click('square icon')}
+            />
+          </PreviewRow>
+        </DemoCard>
+
+        <DemoCard title="Field variants" code={fieldsCode}>
+          <PreviewRow>
+            <MaskedButton
+              variant="toggle"
+              toggleLabel="Notifications"
+              onToggle={(a) => setLastClicked(`toggle: ${a}`)}
+            />
+            <MaskedButton
+              variant="checkbox"
+              checkboxLabel="Accept terms"
+              onCheckedChange={(c) => setLastClicked(`checkbox: ${c}`)}
+            />
+          </PreviewRow>
+          <PreviewRow>
+            <MaskedButton
+              variant="switch"
+              switchLabel="Dark mode"
+              checked={enabled}
+              onCheckedChange={(c) => {
+                setEnabled(c)
+                setLastClicked(`switch: ${c}`)
               }}
             />
-          ))}
-          <CustomColor>
-            <input
-              type="color"
-              value={custom ?? '#7c3aed'}
-              onChange={(e) => setCustom(e.target.value)}
-              aria-label="Custom color"
+            <MaskedButton
+              variant="radio"
+              radioLabel="Pro"
+              deselectable
+              checked={pro}
+              onCheckedChange={(c) => {
+                setPro(c)
+                setLastClicked(`radio: ${c}`)
+              }}
             />
-            Custom
-          </CustomColor>
-        </SwatchRow>
+          </PreviewRow>
+        </DemoCard>
 
-        <PreviewRow>
-          <MaskedButton variant="default" {...themeProps} onClick={click('color: default')}>
-            Default
-          </MaskedButton>
-          <MaskedButton variant="gradient" {...themeProps} onClick={click('color: gradient')}>
-            Gradient
-          </MaskedButton>
-          <MaskedButton variant="neon" {...themeProps} onClick={click('color: neon')}>
-            Neon
-          </MaskedButton>
-        </PreviewRow>
-        <PreviewRow>
-          <MaskedButton variant="toggle" toggleLabel="Toggle" defaultChecked {...themeProps} />
-          <MaskedButton variant="switch" switchLabel="Switch" defaultChecked {...themeProps} />
-          <MaskedButton variant="checkbox" checkboxLabel="Checkbox" defaultChecked {...themeProps} />
-          <MaskedButton variant="radio" radioLabel="Radio" defaultChecked deselectable {...themeProps} />
-        </PreviewRow>
-      </DemoCard>
-
-      <DemoCard title="Split button" code={splitCode}>
-        <PreviewRow>
-          <MaskedButton
-            variant="split"
-            colorTheme="baseGreen"
-            options={PR_OPTIONS}
-            selectedValue={pr}
-            onOptionSelect={setPr}
-            menuLabel="More pull request options"
-            onClick={click(`split: ${pr}`)}
-          >
-            {currentPr.label}
-          </MaskedButton>
-        </PreviewRow>
-      </DemoCard>
-
-      <DemoCard title="States & shapes" code={statesCode}>
-        <PreviewRow>
-          <MaskedButton variant="default" state="loading">Saving...</MaskedButton>
-          <MaskedButton
-            variant="default"
-            shape="circle"
-            leftIcon={<BsStar />}
-            ariaLabel="Favorite"
-            onClick={click('circle icon')}
-          />
-          <MaskedButton
-            variant="outline"
-            shape="square"
-            leftIcon={<BsStar />}
-            ariaLabel="Favorite"
-            onClick={click('square icon')}
-          />
-        </PreviewRow>
-      </DemoCard>
-
-      <DemoCard title="Field variants" code={fieldsCode}>
-        <PreviewRow>
-          <MaskedButton
-            variant="toggle"
-            toggleLabel="Notifications"
-            onToggle={(a) => setLastClicked(`toggle: ${a}`)}
-          />
-          <MaskedButton
-            variant="checkbox"
-            checkboxLabel="Accept terms"
-            onCheckedChange={(c) => setLastClicked(`checkbox: ${c}`)}
-          />
-        </PreviewRow>
-        <PreviewRow>
-          <MaskedButton
-            variant="switch"
-            switchLabel="Dark mode"
-            checked={enabled}
-            onCheckedChange={(c) => {
-              setEnabled(c)
-              setLastClicked(`switch: ${c}`)
-            }}
-          />
-          <MaskedButton
-            variant="radio"
-            radioLabel="Pro"
-            deselectable
-            checked={pro}
-            onCheckedChange={(c) => {
-              setPro(c)
-              setLastClicked(`radio: ${c}`)
-            }}
-          />
-        </PreviewRow>
-      </DemoCard>
-
-      <DemoCard title="MaskedButtonGroup" code={groupCode}>
-        <PreviewRow>
-          <MaskedButtonGroup
-            options={PERIODS}
-            value={period}
-            onChange={(v) => {
-              setPeriod(v)
-              setLastClicked(`group: ${v}`)
-            }}
-            ariaLabel="Select period"
-          />
-        </PreviewRow>
-        <PreviewRow>
-          <MaskedButtonGroup
-            variant="radio"
-            orientation="vertical"
-            options={PLANS}
-            value={plan}
-            onChange={setPlan}
-            ariaLabel="Select plan"
-          />
-        </PreviewRow>
-      </DemoCard>
-    </DemoStack>
+        <DemoCard title="MaskedButtonGroup" code={groupCode}>
+          <PreviewRow>
+            <MaskedButtonGroup
+              options={PERIODS}
+              value={period}
+              onChange={(v) => {
+                setPeriod(v)
+                setLastClicked(`group: ${v}`)
+              }}
+              ariaLabel="Select period"
+            />
+          </PreviewRow>
+          <PreviewRow>
+            <MaskedButtonGroup
+              variant="radio"
+              orientation="vertical"
+              options={PLANS}
+              value={plan}
+              onChange={setPlan}
+              ariaLabel="Select plan"
+            />
+          </PreviewRow>
+        </DemoCard>
+      </DemoStack>
+    </MaskedSection>
   )
 }
 

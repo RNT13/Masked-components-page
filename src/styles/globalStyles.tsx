@@ -7,7 +7,7 @@ import { maskedTheme, media } from './MaskedThemes/MaskedThemes'
  * ESCALA DE ESPAÇAMENTO (H1)
  * - Base 4/8px: usar theme.spacing.* (xs=4 … 3xl=64) — nunca px soltos.
  * - Ritmo vertical de seção: 64px desktop / 48px mobile
- *   (SectionShell já implementa via spacing['3xl']/['2xl']).
+ *   (MaskedSection já implementa via spacing['3xl']/['2xl']).
  * - Gap interno padrão de cards/grids: 24px (spacing.lg).
  * - Container da página: 1200px (ver .container abaixo).
  * ============================================================ */

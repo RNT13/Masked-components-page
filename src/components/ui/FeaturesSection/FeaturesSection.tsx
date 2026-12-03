@@ -6,7 +6,7 @@ import {
 
 import { CodeBlock } from '@/components/layout/CodeBlock/CodeBlock'
 import { CATALOG, STATS } from '@/components/layout/data/catalog'
-import { SectionShell } from '@/components/layout/SectionShell/SectionShell'
+import { MaskedSection } from '@/components/ui/MaskedSection/MaskedSection'
 import { MaskedFeatures } from '@/components/ui/MaskedFeatures/MaskedFeatures'
 import { MaskedAnimation } from '@/styles/MaskedAnimations/MaskedAnimation'
 import {
@@ -30,14 +30,24 @@ export default function FeaturesSection() {
     <>
       <MaskedFeatures
         id="features"
-        title="Everything you need"
-        description={`${STATS.packages} installable packages. Pick one or take them all: the CLI resolves what each one needs.`}
+        title={
+          <MaskedAnimation inline variant="revealGlideRight" trigger="always" delay={0.1}>
+            <span>Everything you need</span>
+          </MaskedAnimation>
+        }
+        description={
+          <MaskedAnimation inline variant="revealGlideRight" trigger="always" delay={0.2}>
+            <span>
+              {`${STATS.packages} installable packages. Pick one or take them all: the CLI resolves what each one needs.`}
+            </span>
+          </MaskedAnimation>
+        }
         variant="grid"
         cols={4}
         items={FEATURES}
       />
 
-      <SectionShell id="catalog" title="The catalog">
+      <MaskedSection id="catalog" title="The catalog" contained={false}>
         <Block>
           <CatalogGrid>
             {CATALOG.map((entry, i) => (
@@ -60,7 +70,7 @@ export default function FeaturesSection() {
             ))}
           </CatalogGrid>
         </Block>
-      </SectionShell>
+      </MaskedSection  >
     </>
   )
 }

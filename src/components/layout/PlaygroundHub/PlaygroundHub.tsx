@@ -1,6 +1,6 @@
 'use client'
 
-import { SectionShell } from '@/components/layout/SectionShell/SectionShell'
+import { MaskedSection } from '@/components/ui/MaskedSection/MaskedSection'
 import AnimationSection from '@/components/ui/AnimationSection/AnimationSection'
 import { ButtonSection } from '@/components/ui/ButtonSection/ButtonSection'
 import CardSection from '@/components/ui/CardSection/CardSection'
@@ -21,12 +21,12 @@ const ITEMS = [
 
 export function PlaygroundHub() {
   return (
-    <SectionShell
+    <MaskedSection
       id="playground"
       title="Playground"
       description="Every component below is the real thing, running live. Pick a tab, click, type, and switch the theme."
     >
       <MaskedTabs items={ITEMS} />
-    </SectionShell>
+    </MaskedSection>
   )
 }

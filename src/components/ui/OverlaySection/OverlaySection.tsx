@@ -5,7 +5,7 @@ import { useState } from 'react'
 
 import { DemoCard } from '@/components/layout/DemoCard/DemoCard'
 import { DemoStack, InfoNote, PreviewRow } from '@/components/layout/DemoCard/DemoCard.styles'
-import { SectionShell } from '@/components/layout/SectionShell/SectionShell'
+import { MaskedSection } from '@/components/ui/MaskedSection/MaskedSection'
 import { MaskedButton } from '../MaskedButton/MaskedButton'
 import { MaskedDrawer } from '../MaskedDrawer/MaskedDrawer'
 import { DRAWER_WIDTH_PRESETS } from '../MaskedDrawer/MaskedDrawer.types'
@@ -122,13 +122,24 @@ export default function OverlaySection() {
   const openPopup = (transition: PopupTransition) => () => setPopup({ open: true, transition })
 
   return (
-    <SectionShell
+    <MaskedSection
       id="overlays"
-      title="Overlays"
-      description="Drawer, Popup, Skeleton and Toaster — portaled, focus-trapped and theme-aware."
+      contained={false}
+      title={
+        <MaskedAnimation inline variant="revealGlideRight" trigger="always" delay={0.1}>
+          <span>Overlays</span>
+        </MaskedAnimation>
+      }
+      description={
+        <MaskedAnimation inline variant="revealGlideRight" trigger="always" delay={0.2}>
+          <span>
+            Drawer, Popup, Skeleton and Toaster — portaled, focus-trapped and theme-aware.
+          </span>
+        </MaskedAnimation>
+      }
     >
       <DemoStack>
-        <MaskedAnimation variant="revealGlideLeft" trigger="scroll" once>
+        <MaskedAnimation variant="revealGlideRight" trigger="scroll" delay={0.3}>
           <InfoNote>
             All overlays close on <strong>Escape</strong>, trap focus while open and return focus to the trigger on close.
           </InfoNote>
@@ -324,6 +335,6 @@ export default function OverlaySection() {
           Got it
         </MaskedButton>
       </MaskedPopup>
-    </SectionShell>
+    </MaskedSection  >
   )
 }

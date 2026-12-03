@@ -9,6 +9,7 @@ import { MaskedAnimation } from '@/styles/MaskedAnimations/MaskedAnimation'
 import { MaskedButton } from '../MaskedButton/MaskedButton'
 import { AnimationDemo } from './AnimationDemo'
 import { AnimBox, AnimationGrid } from './AnimationSection.styles'
+import { MaskedSection } from '../MaskedSection/MaskedSection'
 
 
 const REVEAL: AnimationName[] = [
@@ -78,56 +79,74 @@ export default function AnimationSection() {
   const [open, setOpen] = useState(false)
 
   return (
-    <DemoStack>
-      <MaskedAnimation variant="revealGlideLeft" trigger="scroll" once>
-        <InfoNote>
-          <strong>{TOTAL} variants</strong> in four families. A single component controls when the
-          animation fires: <code>scroll</code>, <code>always</code>, <code>controlled</code> or{' '}
-          <code>mount</code>. In this playground the demos replay on a loop and on hover, so you never
-          miss one.
-        </InfoNote>
-      </MaskedAnimation>
+    <MaskedSection
+      id="animations"
+      contained={false}
+      title={
+        <MaskedAnimation inline variant="revealGlideRight" trigger="always" delay={0.1}>
+          <span>Masked Animations</span>
+        </MaskedAnimation>
+      }
+      description={
+        <MaskedAnimation inline variant="revealGlideRight" trigger="always" delay={0.2}>
+          <span>
+            {TOTAL} variants in four families: reveal, continuous, one-shot and controlled. All respect
+            prefers-reduced-motion.
+          </span>
+        </MaskedAnimation>
+      }
+    >
+      <DemoStack>
+        <MaskedAnimation variant="revealGlideRight" trigger="scroll" delay={0.3} once>
+          <InfoNote>
+            <strong>{TOTAL} variants</strong> in four families. A single component controls when the
+            animation fires: <code>scroll</code>, <code>always</code>, <code>controlled</code> or{' '}
+            <code>mount</code>. In this playground the demos replay on a loop and on hover, so you never
+            miss one.
+          </InfoNote>
+        </MaskedAnimation>
 
-      <DemoCard title="Reveal (scroll)" code={REVEAL_CODE} stacked>
-        <AnimationGrid>
-          {REVEAL.map((v) => (
-            <AnimationDemo key={v} variant={v} family="reveal" />
-          ))}
-        </AnimationGrid>
-      </DemoCard>
+        <DemoCard title="Reveal (scroll)" code={REVEAL_CODE} stacked>
+          <AnimationGrid>
+            {REVEAL.map((v) => (
+              <AnimationDemo key={v} variant={v} family="reveal" />
+            ))}
+          </AnimationGrid>
+        </DemoCard>
 
-      <DemoCard title="Continuous (always)" code={CONTINUOUS_CODE} stacked>
-        <AnimationGrid>
-          {CONTINUOUS.map((v) => (
-            <AnimationDemo key={v} variant={v} family="continuous" />
-          ))}
-        </AnimationGrid>
-      </DemoCard>
+        <DemoCard title="Continuous (always)" code={CONTINUOUS_CODE} stacked>
+          <AnimationGrid>
+            {CONTINUOUS.map((v) => (
+              <AnimationDemo key={v} variant={v} family="continuous" />
+            ))}
+          </AnimationGrid>
+        </DemoCard>
 
-      <DemoCard title="One-shot (mount)" code={ONE_SHOT_CODE} stacked>
-        <AnimationGrid>
-          {ONE_SHOT.map((v) => (
-            <AnimationDemo key={v} variant={v} family="oneShot" />
-          ))}
-        </AnimationGrid>
-      </DemoCard>
+        <DemoCard title="One-shot (mount)" code={ONE_SHOT_CODE} stacked>
+          <AnimationGrid>
+            {ONE_SHOT.map((v) => (
+              <AnimationDemo key={v} variant={v} family="oneShot" />
+            ))}
+          </AnimationGrid>
+        </DemoCard>
 
-      <DemoCard title="Controlled (state)" code={CONTROLLED_CODE} stacked>
-        <AnimationGrid>
-          {CONTROLLED.map((v) => (
-            <AnimationDemo key={v} variant={v} family="controlled" />
-          ))}
-        </AnimationGrid>
+        <DemoCard title="Controlled (state)" code={CONTROLLED_CODE} stacked>
+          <AnimationGrid>
+            {CONTROLLED.map((v) => (
+              <AnimationDemo key={v} variant={v} family="controlled" />
+            ))}
+          </AnimationGrid>
 
-        <div>
-          <MaskedButton variant="default" onClick={() => setOpen(!open)}>
-            {open ? 'Close' : 'Open'} menu
-          </MaskedButton>
-          <MaskedAnimation variant="controlledDrawer" trigger="controlled" isOn={open}>
-            <AnimBox>Menu content — controlledDrawer</AnimBox>
-          </MaskedAnimation>
-        </div>
-      </DemoCard>
-    </DemoStack>
+          <div>
+            <MaskedButton variant="default" onClick={() => setOpen(!open)}>
+              {open ? 'Close' : 'Open'} menu
+            </MaskedButton>
+            <MaskedAnimation variant="controlledDrawer" trigger="controlled" isOn={open}>
+              <AnimBox>Menu content — controlledDrawer</AnimBox>
+            </MaskedAnimation>
+          </div>
+        </DemoCard>
+      </DemoStack>
+    </MaskedSection>
   )
 }

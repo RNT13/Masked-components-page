@@ -5,7 +5,7 @@ import { BsStar, BsCheck2, BsGraphUp, BsLightning } from 'react-icons/bs'
 
 import { DemoCard } from '@/components/layout/DemoCard/DemoCard'
 import { DemoStack, InfoNote } from '@/components/layout/DemoCard/DemoCard.styles'
-import { SectionShell } from '@/components/layout/SectionShell/SectionShell'
+import { MaskedSection } from '@/components/ui/MaskedSection/MaskedSection'
 import { MaskedButton } from '../MaskedButton/MaskedButton'
 import { MaskedCards } from '../MaskedCards/MaskedCards'
 import { MaskedCardGroup } from '../MaskedCards/Group/MaskedCardGroup'
@@ -223,13 +223,24 @@ export default function CardSection() {
   const [groupPlan, setGroupPlan] = useState('pro')
 
   return (
-    <SectionShell
+    <MaskedSection
       id="cards"
-      title="MaskedCards"
-      description="Eleven variants driven by tokens and colorTheme — with appearances, layouts, selection, expansion, groups and composition."
+      contained={false}
+      title={
+        <MaskedAnimation inline variant="revealGlideRight" trigger="always" delay={0.1}>
+          <span>Masked Cards</span>
+        </MaskedAnimation>
+      }
+      description={
+        <MaskedAnimation inline variant="revealGlideRight" trigger="always" delay={0.2}>
+          <span>
+            Eleven variants driven by tokens and colorTheme — with appearances, layouts, selection, expansion, groups and composition.
+          </span>
+        </MaskedAnimation>
+      }
     >
       <DemoStack>
-        <MaskedAnimation variant="revealGlideLeft" trigger="scroll" once>
+        <MaskedAnimation variant="revealGlideRight" trigger="scroll" delay={0.3} once>
           <InfoNote>
             All cards stretch to equal height per row and react to the active theme.
           </InfoNote>
@@ -481,6 +492,6 @@ export default function CardSection() {
           </CardGrid>
         </DemoCard>
       </DemoStack>
-    </SectionShell>
+    </MaskedSection  >
   )
 }

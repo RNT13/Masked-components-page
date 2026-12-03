@@ -4,7 +4,7 @@ import { useState } from 'react'
 
 import { DemoCard } from '@/components/layout/DemoCard/DemoCard'
 import { DemoStack, InfoNote } from '@/components/layout/DemoCard/DemoCard.styles'
-import { SectionShell } from '@/components/layout/SectionShell/SectionShell'
+import { MaskedSection } from '@/components/ui/MaskedSection/MaskedSection'
 import { MaskedInput } from '../MaskedInput/MaskedInput'
 import { FieldColumn } from './InputSection.styles'
 import { MaskedAnimation } from '@/styles/MaskedAnimations/MaskedAnimation'
@@ -112,13 +112,24 @@ export function InputSection() {
   const [, setAvatar] = useState<unknown>(null)
 
   return (
-    <SectionShell
+    <MaskedSection
       id="inputs"
-      title="MaskedInput"
-      description="One component, nine variants — same props contract (label, icon, error, colorTheme, tokens), behavior switched by the variant prop."
+      contained={false}
+      title={
+        <MaskedAnimation inline variant="revealGlideRight" trigger="always" delay={0.1}>
+          <span>Masked Input</span>
+        </MaskedAnimation>
+      }
+      description={
+        <MaskedAnimation inline variant="revealGlideRight" trigger="always" delay={0.2}>
+          <span>
+            One component, nine variants — same props contract (label, icon, error, colorTheme, tokens), behavior switched by the variant prop.
+          </span>
+        </MaskedAnimation>
+      }
     >
       <DemoStack>
-        <MaskedAnimation variant="revealGlideLeft" trigger="scroll" once>
+        <MaskedAnimation variant="revealGlideRight" trigger="scroll" delay={0.3}>
           <InfoNote>
             Every demo below is a real controlled input. Select and Time are fully
             keyboard-navigable; Search renders results through a render-prop.
@@ -194,7 +205,7 @@ export function InputSection() {
           />
         </DemoCard>
       </DemoStack>
-    </SectionShell>
+    </MaskedSection  >
   )
 }
 

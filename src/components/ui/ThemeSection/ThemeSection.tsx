@@ -2,7 +2,7 @@
 
 import { DemoCard } from '@/components/layout/DemoCard/DemoCard'
 import { DemoStack, InfoNote } from '@/components/layout/DemoCard/DemoCard.styles'
-import { SectionShell } from '@/components/layout/SectionShell/SectionShell'
+import { MaskedSection } from '@/components/ui/MaskedSection/MaskedSection'
 import { ThemeSwitcher } from '@/styles/ThemeEngine/ThemeSwitcher'
 import { useThemeEngine } from '@/styles/ThemeEngine/ThemeEngineProvider'
 import { MaskedButton } from '../MaskedButton/MaskedButton'
@@ -66,13 +66,22 @@ export default function ThemeSection() {
   const { themeName, availableThemes, setThemeName } = useThemeEngine()
 
   return (
-    <SectionShell
+    <MaskedSection
       id="themes"
-      title="Masked Themes"
-      description="A built-in theme engine: ThemeEngineProvider at the root, a ready-made ThemeSwitcher, and the useThemeEngine hook for full control. The choice persists in localStorage — this grid included."
+      contained={false}
+      title={
+        <MaskedAnimation inline variant="revealGlideRight" trigger="always" delay={0.1}>
+          <span>Themes</span>
+        </MaskedAnimation>
+      }
+      description={
+        <MaskedAnimation inline variant="revealGlideRight" trigger="always" delay={0.2}>
+          <span>A built-in theme engine: ThemeEngineProvider at the root, a ready-made ThemeSwitcher, and the useThemeEngine hook for full control. The choice persists in localStorage — this grid included.</span>
+        </MaskedAnimation>
+      }
     >
       <DemoStack>
-        <MaskedAnimation variant="revealGlideLeft" trigger="scroll" once>
+        <MaskedAnimation variant="revealGlideRight" trigger="scroll" delay={0.3}>
           <InfoNote>
             {availableThemes.length} themes, all WCAG AA-checked for body and muted text.
             Click any swatch — the whole site reacts.
@@ -128,7 +137,7 @@ export default function ThemeSection() {
           <PreviewRowDemo />
         </DemoCard>
       </DemoStack>
-    </SectionShell>
+    </MaskedSection  >
   )
 }
 
