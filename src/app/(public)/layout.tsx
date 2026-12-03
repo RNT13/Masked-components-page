@@ -1,21 +1,15 @@
-
-// 🌐 LAYOUT PÚBLICO - Layout para páginas públicas
-// ⚠️ ARQUIVO DELETÁVEL - Pode ser removido ao criar seu próprio layout
-
-import Footer from "@/components/layout/footer/Footer"
-import Header from "@/components/layout/header/Header"
-
+import Footer from '@/components/layout/footer/Footer'
+import Header from '@/components/layout/header/Header'
+import { MaskedShell } from '@/components/ui/MaskedShell/MaskedShell'
 
 export default function PublicLayout({
-  children,
+  children
 }: {
   children: React.ReactNode
 }) {
   return (
-    <div>
-      <Header />
+    <MaskedShell header={<Header />} footer={<Footer />}>
       {children}
-      <Footer />
-    </div>
+    </MaskedShell>
   )
 }
