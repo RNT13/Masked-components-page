@@ -9,6 +9,7 @@ import { InputSection } from '@/components/ui/InputSection/InputSection'
 import { MaskedTabs } from '@/components/ui/MaskedTabs/MaskedTabs'
 import OverlaySection from '@/components/ui/OverlaySection/OverlaySection'
 import ThemeSection from '@/components/ui/ThemeSection/ThemeSection'
+import { NavigationSection } from '@/components/ui/NavigationSection/NavigationSection'
 
 /* fora do componente: referência estável (o Tabs usa `items` em useEffect) */
 const ITEMS = [
@@ -18,7 +19,8 @@ const ITEMS = [
   { id: 'overlays', label: 'Overlays', content: <OverlaySection /> },
   { id: 'animations', label: 'Animations', content: <AnimationSection /> },
   { id: 'themes', label: 'Themes', content: <ThemeSection /> },
-  { id: 'feedback', label: 'Feedback', content: <FeedbackSection /> }
+  { id: 'feedback', label: 'Feedback', content: <FeedbackSection /> },
+  { id: 'navigation', label: 'Navigation', content: <NavigationSection /> }
 ]
 
 export function PlaygroundHub() {
