@@ -4,6 +4,7 @@ import { MaskedSection } from '@/components/ui/MaskedSection/MaskedSection'
 import AnimationSection from '@/components/ui/AnimationSection/AnimationSection'
 import { ButtonSection } from '@/components/ui/ButtonSection/ButtonSection'
 import CardSection from '@/components/ui/CardSection/CardSection'
+import FeedbackSection from '@/components/ui/FeedbackSection/FeedbackSection'
 import { InputSection } from '@/components/ui/InputSection/InputSection'
 import { MaskedTabs } from '@/components/ui/MaskedTabs/MaskedTabs'
 import OverlaySection from '@/components/ui/OverlaySection/OverlaySection'
@@ -16,7 +17,8 @@ const ITEMS = [
   { id: 'cards', label: 'Cards', content: <CardSection /> },
   { id: 'overlays', label: 'Overlays', content: <OverlaySection /> },
   { id: 'animations', label: 'Animations', content: <AnimationSection /> },
-  { id: 'themes', label: 'Themes', content: <ThemeSection /> }
+  { id: 'themes', label: 'Themes', content: <ThemeSection /> },
+  { id: 'feedback', label: 'Feedback', content: <FeedbackSection /> }
 ]
 
 export function PlaygroundHub() {
