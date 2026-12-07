@@ -2,7 +2,7 @@
 
 import { MaskedSection } from '@/components/ui/MaskedSection/MaskedSection'
 import AnimationSection from '@/components/ui/AnimationSection/AnimationSection'
-import { ButtonSection } from '@/components/ui/ButtonSection/ButtonSection'
+import ButtonSection from '@/components/ui/ButtonSection/ButtonSection'
 import CardSection from '@/components/ui/CardSection/CardSection'
 import FeedbackSection from '@/components/ui/FeedbackSection/FeedbackSection'
 import { InputSection } from '@/components/ui/InputSection/InputSection'
@@ -11,6 +11,8 @@ import OverlaySection from '@/components/ui/OverlaySection/OverlaySection'
 import ThemeSection from '@/components/ui/ThemeSection/ThemeSection'
 import { NavigationSection } from '@/components/ui/NavigationSection/NavigationSection'
 import { DataSection } from '@/components/ui/DataSection/DataSection'
+import FormsSection from '@/components/ui/FormsSection/FormsSection'
+import { MarketingSection } from '@/components/ui/MarketingSection/MarketingSection'
 
 /* fora do componente: referência estável (o Tabs usa `items` em useEffect) */
 const ITEMS = [
@@ -22,10 +24,12 @@ const ITEMS = [
   { id: 'themes', label: 'Themes', content: <ThemeSection /> },
   { id: 'feedback', label: 'Feedback', content: <FeedbackSection /> },
   { id: 'navigation', label: 'Navigation', content: <NavigationSection /> },
-  { id: 'data', label: 'Data', content: <DataSection /> }
+  { id: 'data', label: 'Data', content: <DataSection /> },
+  { id: 'forms', label: 'Forms', content: <FormsSection /> },
+  { id: 'marketing', label: 'Marketing', content: <MarketingSection /> }
 ]
 
-export function PlaygroundHub() {
+export default function PlaygroundHub() {
   return (
     <MaskedSection
       id="playground"

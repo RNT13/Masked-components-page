@@ -1,6 +1,6 @@
 'use client'
 
-import { PlaygroundHub } from '@/components/layout/PlaygroundHub/PlaygroundHub'
+import PlaygroundHub from '@/components/layout/PlaygroundHub/PlaygroundHub'
 import AboutSection from '@/components/ui/AboutSection/AboutSection'
 import DisclaimerSection from '@/components/ui/DisclaimerSection/DisclaimerSection'
 import FeaturesSection from '@/components/ui/FeaturesSection/FeaturesSection'

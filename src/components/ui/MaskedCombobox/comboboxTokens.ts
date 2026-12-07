@@ -8,6 +8,7 @@ export interface ComboboxTokenOverrides {
   accent?: string
   border?: string
   muted?: string
+  bg?: string
 }
 
 export interface ResolveComboboxTokensInput {
@@ -16,14 +17,11 @@ export interface ResolveComboboxTokensInput {
 }
 
 /**
- * Deriva tokens --mc-combobox-*: destaque do item ativo/selecionado usa o  
- * accent; borda e texto secundário vêm do tema (ou do colorTheme).  
- * Precedência: tokens > colorTheme > tema.  
+ * Deriva tokens --mc-combobox-*: destaque do item ativo/selecionado usa o
+ * accent; borda e texto secundário vêm do tema (ou do colorTheme).
+ * Precedência: tokens > colorTheme > tema.
  */
-export function resolveComboboxTokens(
-  input: ResolveComboboxTokensInput,
-  theme: DefaultTheme
-): Record<string, string> {
+export function resolveComboboxTokens(input: ResolveComboboxTokensInput, theme: DefaultTheme): Record<string, string> {
   const semantic = resolveSemanticColors(theme)
   const solid = input.colorTheme ? resolveSurface('solid', input.colorTheme, theme) : undefined
   return buildTokenStyle(
@@ -31,7 +29,8 @@ export function resolveComboboxTokens(
     {
       accent: solid ? solid.accent : semantic.accent,
       border: solid ? solid.border : semantic.border,
-      muted: solid ? solid.muted : semantic.muted
+      muted: solid ? solid.muted : semantic.muted,
+      bg: semantic.surface
     },
     input.tokens
   )
