@@ -13,6 +13,7 @@ import { NavigationSection } from '@/components/ui/NavigationSection/NavigationS
 import { DataSection } from '@/components/ui/DataSection/DataSection'
 import FormsSection from '@/components/ui/FormsSection/FormsSection'
 import { MarketingSection } from '@/components/ui/MarketingSection/MarketingSection'
+import { OverlaysIISection } from '@/components/ui/OverlaysIISection/OverlaysIISection'
 
 /* fora do componente: referência estável (o Tabs usa `items` em useEffect) */
 const ITEMS = [
@@ -26,7 +27,8 @@ const ITEMS = [
   { id: 'navigation', label: 'Navigation', content: <NavigationSection /> },
   { id: 'data', label: 'Data', content: <DataSection /> },
   { id: 'forms', label: 'Forms', content: <FormsSection /> },
-  { id: 'marketing', label: 'Marketing', content: <MarketingSection /> }
+  { id: 'marketing', label: 'Marketing', content: <MarketingSection /> },
+  { id: 'overlays-ii', label: 'Overlays II', content: <OverlaysIISection /> }
 ]
 
 export default function PlaygroundHub() {
@@ -36,7 +38,7 @@ export default function PlaygroundHub() {
       title="Playground"
       description="Every component below is the real thing, running live. Pick a tab, click, type, and switch the theme."
     >
-      <MaskedTabs items={ITEMS} />
+      <MaskedTabs variant='line' items={ITEMS} />
     </MaskedSection>
   )
 }

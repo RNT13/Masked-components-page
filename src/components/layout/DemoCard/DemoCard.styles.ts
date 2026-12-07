@@ -101,7 +101,7 @@ export const Preview = styled.div`
   padding: ${({ theme }) => theme.spacing.lg};
   border: 1px solid ${({ theme }) => theme.colors.borderColor ?? 'transparent'};
   border-radius: ${({ theme }) => theme.radius.md};
-  background: ${({ theme }) => theme.colors.primaryColor ?? 'transparent'};
+  background: ${({ theme }) => theme.colors.tertiaryColor ?? 'transparent'};
 
   ${media.mobile} {
     padding: ${({ theme }) => theme.spacing.sm};

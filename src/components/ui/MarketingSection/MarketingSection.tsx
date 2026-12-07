@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import { SiGithub, SiReact, SiStyledcomponents, SiTypescript, SiVite } from 'react-icons/si'
 import { DemoCard } from '@/components/layout/DemoCard/DemoCard'
-import { DemoStack } from '@/components/layout/DemoCard/DemoCard.styles'
+import { DemoStack, InfoNote } from '@/components/layout/DemoCard/DemoCard.styles'
 import { MaskedFAQ } from '@/components/ui/MaskedFAQ/MaskedFAQ'
 import { MaskedLogoCloud } from '@/components/ui/MaskedLogoCloud/MaskedLogoCloud'
 import { MaskedNewsletter } from '@/components/ui/MaskedNewsletter/MaskedNewsletter'
@@ -11,6 +11,7 @@ import { MaskedPricing } from '@/components/ui/MaskedPricing/MaskedPricing'
 import { MaskedSection } from '@/components/ui/MaskedSection/MaskedSection'
 import { MaskedTestimonials } from '@/components/ui/MaskedTestimonials/MaskedTestimonials'
 import { toast } from '@/components/ui/MaskedToaster/toast'
+import { MaskedAnimation } from '@/styles/MaskedAnimations/MaskedAnimation/index'
 
 const PLANS = [
   {
@@ -121,10 +122,24 @@ export function MarketingSection() {
   return (
     <MaskedSection
       id="marketing"
-      title="Marketing"
-      description="Full-page building blocks: pricing, testimonials, FAQ, logo clouds and newsletter — each one is a complete section with its own header."
+      title={
+        <MaskedAnimation inline variant="revealGlideRight" trigger="always" delay={0.1}>
+          Marketing
+        </MaskedAnimation>
+      }
+      description={
+        <MaskedAnimation inline variant="revealGlideRight" trigger="always" delay={0.2}>
+          Full-page building blocks: pricing, testimonials, FAQ, logo clouds and newsletter — each one is a complete section with its own header.
+        </MaskedAnimation>
+      }
     >
       <DemoStack>
+        <MaskedAnimation variant="revealGlideRight" trigger="scroll" delay={0.3}>
+          <InfoNote>
+            This section showcases ready-to-use marketing components for pricing, testimonials, FAQs, logo clouds, and newsletters. Each component provides a complete, customizable section for your website.
+          </InfoNote>
+        </MaskedAnimation>
+
         <DemoCard
           title="Pricing"
           description="Plan cards with a monthly/yearly billing toggle, highlight and badges. Renders its own section."

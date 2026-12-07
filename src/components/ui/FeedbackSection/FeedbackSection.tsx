@@ -56,12 +56,12 @@ export default function FeedbackSection() {
       contained={false}
       title={
         <MaskedAnimation inline variant="revealGlideRight" trigger="always" delay={0.1}>
-          <span>Feedback</span>
+          Feedback
         </MaskedAnimation>
       }
       description={
         <MaskedAnimation inline variant="revealGlideRight" trigger="always" delay={0.2}>
-          <span>Alerts, progress indicators and empty states — how the app talks back.</span>
+          Alerts, progress indicators and empty states — how the app talks back.
         </MaskedAnimation>
       }
     >
