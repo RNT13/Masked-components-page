@@ -9,9 +9,10 @@ export const NcTrigger = styled.button`
   justify-content: center;
   width: 2.25rem;
   height: 2.25rem;
-  border: 1px solid var(--mc-nc-border);
+  border: 1px solid var(--mc-nc-trigger-border, color-mix(in srgb, currentColor 20%, transparent));
   border-radius: 9999px;
-  background: var(--mc-nc-bg);
+  background: var(--mc-nc-trigger-bg, color-mix(in srgb, currentColor 6%, transparent));
+  /* herda a cor do texto ao redor — funciona em qualquer tema */
   color: inherit;
   cursor: pointer;
   font-size: 1.125rem;
@@ -21,7 +22,8 @@ export const NcTrigger = styled.button`
     border-color 0.15s ease;
 
   &:hover {
-    background: color-mix(in srgb, currentColor 10%, var(--mc-nc-bg));
+    background: var(--mc-nc-trigger-hover, color-mix(in srgb, currentColor 12%, transparent));
+    border-color: var(--mc-nc-trigger-border-hover, color-mix(in srgb, currentColor 32%, transparent));
   }
   &:focus-visible {
     outline: 2px solid var(--mc-nc-accent);

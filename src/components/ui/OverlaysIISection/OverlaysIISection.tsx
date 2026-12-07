@@ -62,22 +62,22 @@ const paletteCode = `const [open, setOpen] = useState(false)
   ]}
 />`
 
-const notificationsCode = `const [items, setItems] = useState([
-  { id: '1', title: 'New comment', description: 'On "Masked Cards"', time: '2 min', unread: true },
-  { id: '2', title: 'Deploy finished', description: 'Production build #42', time: '1 h', unread: true },
-  { id: '3', title: 'Welcome', description: 'Your account is ready.', time: '2 d' }
-])
+const notificationsCode = `// The component manages the "read" state internally —
+// clicking a notification marks it as read; "Mark all read" and
+// "Clear" work without callbacks. You only provide the data.
 
 <MaskedNotificationCenter
-  notifications={items.map((n) => ({
-    ...n,
-    onClick: () => setItems((prev) => prev.map((item) => (item.id === n.id ? { ...item, unread: false } : item)))
-  }))}
-  markAllReadLabel="Mark all read"
-  onMarkAllRead={() => setItems((prev) => prev.map((item) => ({ ...item, unread: false })))}
-  clearLabel="Clear"
-  onClear={() => setItems([])}
-/>`
+  notifications={[
+    { id: '1', title: 'Deploy finished', description: 'masked-components@2.2.0 is live.', time: '2 min', unread: true },
+    { id: '2', title: 'New star on GitHub', description: 'Someone starred the repo.', time: '1 h', unread: true },
+    { id: '3', title: 'Welcome', description: 'Your account is ready.', time: '2 d' }
+  ]}
+/>
+
+/* Optional:
+  onChange={(items) => persist(items)}   — controlled state
+  item.onClick                           — side effect on click (navigate, open details)
+  markAllReadLabel={null} / clearLabel={null} — hides each button */`
 
 const userMenuCode = `<MaskedUserMenu
   name="Renato Minoita"
@@ -262,10 +262,6 @@ export function OverlaysIISection() {
             </MaskedDropdownMenu>
           </PreviewRow>
         </DemoCard>
-
-        <InfoNote>
-          The command palette hotkey (<code>Ctrl/⌘+K</code>) is global — it works anywhere on the page while this tab is mounted.
-        </InfoNote>
       </DemoStack>
     </MaskedSection>
   )

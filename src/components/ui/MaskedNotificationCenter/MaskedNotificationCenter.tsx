@@ -43,8 +43,17 @@ function tokenVars(tokens?: MaskedNotificationCenterProps['tokens']): CSSPropert
 
 function BellIcon() {
   return (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-      strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+    <svg
+      width="18"
+      height="18"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden
+    >
       <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
       <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
     </svg>
@@ -69,6 +78,8 @@ export function MaskedNotificationCenter({
   markAllReadLabel = 'Mark all read',
   clearLabel = 'Clear',
   onChange,
+  onMarkAllRead,
+  onClear,
   maxHeight = '320px',
   trigger,
   badgeMax = 9,
@@ -78,7 +89,10 @@ export function MaskedNotificationCenter({
   tokens,
   className,
   style
-}: MaskedNotificationCenterProps) {
+}: MaskedNotificationCenterProps & {
+  onMarkAllRead?: () => void
+  onClear?: () => void
+}) {
   // Estado interno: ids lidos e removidos. A prop é a fonte inicial;
   // interações atualizam localmente e notificam via onChange.
   const [readIds, setReadIds] = useState<Set<string>>(new Set())
@@ -111,6 +125,16 @@ export function MaskedNotificationCenter({
     emit([])
   }
 
+  const handleMarkAllRead = () => {
+    markAllRead()
+    onMarkAllRead?.()
+  }
+
+  const handleClear = () => {
+    clearAll()
+    onClear?.()
+  }
+
   const unreadCount = items.filter((n) => n.unread).length
   const badge = unreadCount > badgeMax ? `${badgeMax}+` : String(unreadCount)
 
@@ -127,12 +151,12 @@ export function MaskedNotificationCenter({
         <span>{title}</span>
         <NcActions>
           {markAllReadLabel ? (
-            <NcAction type="button" onClick={markAllRead}>
+            <NcAction type="button" onClick={handleMarkAllRead}>
               {markAllReadLabel}
             </NcAction>
           ) : null}
           {clearLabel ? (
-            <NcAction type="button" onClick={clearAll}>
+            <NcAction type="button" onClick={handleClear}>
               {clearLabel}
             </NcAction>
           ) : null}
