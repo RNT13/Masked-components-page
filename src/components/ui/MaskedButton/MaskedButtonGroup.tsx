@@ -209,6 +209,7 @@ function Segmented(props: SegmentedProps) {
         return (
           <Segment
             key={opt.value}
+            data-mc-item
             ref={roving.registerItem(i, Boolean(opt.buttonProps?.disabled))}
             type="button"
             role="radio"

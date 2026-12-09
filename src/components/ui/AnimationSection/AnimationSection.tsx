@@ -4,12 +4,12 @@ import { useState } from 'react'
 
 import { DemoCard } from '@/components/layout/DemoCard/DemoCard'
 import { DemoStack, InfoNote } from '@/components/layout/DemoCard/DemoCard.styles'
-import { animationRegistry, type AnimationName } from '@/styles/MaskedAnimations/AnimationRegistry'
 import { MaskedAnimation } from '@/styles/MaskedAnimations/MaskedAnimation'
 import { MaskedButton } from '../MaskedButton/MaskedButton'
 import { AnimationDemo } from './AnimationDemo'
 import { AnimBox, AnimationGrid } from './AnimationSection.styles'
 import { MaskedSection } from '../MaskedSection/MaskedSection'
+import { AnimationName, animationRegistry } from '@/styles/MaskedAnimations/registry/AnimationRegistry'
 
 
 const REVEAL: AnimationName[] = [

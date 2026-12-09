@@ -91,6 +91,7 @@ export function MaskedRating(props: MaskedRatingProps) {
           return (
             <RatingGlyph
               key={n}
+              data-mc-item
               $variant={variant}
               $size={size}
               $filled={filled}
@@ -118,6 +119,7 @@ export function MaskedRating(props: MaskedRatingProps) {
         return (
           <RatingItem
             key={n}
+            data-mc-item
             $variant={variant}
             $size={size}
             $interactive

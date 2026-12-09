@@ -188,6 +188,7 @@ export function MaskedSelect({
           {options.map((opt, i) => (
             <SelectOptionItem
               key={opt.value}
+              data-mc-item
               id={`${listboxId}-opt-${i}`}
               role="option"
               aria-selected={opt.value === selected}

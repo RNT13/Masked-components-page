@@ -3,11 +3,12 @@
 import { usePathname } from 'next/navigation'
 import { FaGithub } from 'react-icons/fa6'
 import { MaskedButton } from '@/components/ui/MaskedButton/MaskedButton'
-import { MaskedHeader } from '@/components/ui/MaskedHeader/MaskedHeader'
+import { MaskedBrand } from '@/components/ui/MaskedHeader/MaskedBrand'
 import { ThemeSwitcher } from '@/styles/ThemeEngine/ThemeSwitcher'
+import { MaskedAnimation } from '@/styles/MaskedAnimations/MaskedAnimation'
 import { CopyButton } from '../CopyButton/CopyButton'
 import { SiteSearchField } from '../SiteSearch/SiteSearchField'
-import { MaskedBrand } from '@/components/ui/MaskedHeader/MaskedBrand'
+import { AnimatedHeader } from './SiteHeader.styles'
 
 const LINKS = [
   { label: 'Overview', href: '/' },
@@ -22,36 +23,51 @@ export function SiteHeader() {
   const pathname = usePathname()
 
   return (
-    <MaskedHeader
-      variant="blur"
-      menuBreakpoint="tablet"
-      navLabel="Main"
-      navAlign="start"
-      brand={<MaskedBrand name="Masked Components" badge="v2" />}
-      links={LINKS.map((link) => ({
-        ...link,
-        active: link.href === '/' ? pathname === '/' : pathname.startsWith(link.href)
-      }))}
-      search={<SiteSearchField fullWidth />}
-      mobileActions={<CopyButton text={INSTALL_COMMAND} label="Install" />}
-      actions={
-        <>
-          <CopyButton text={INSTALL_COMMAND} label="Install" />
-
-          <MaskedButton
-            variant="ghost"
-            size="sm"
-            shape="square"
-            href="https://github.com/RNT13/masked-components"
-            target="_blank"
-            rel="noopener noreferrer"
-            leftIcon={<FaGithub />}
-            aria-label="GitHub"
-          />
-
-          <ThemeSwitcher />
-        </>
-      }
-    />
+    <MaskedAnimation variant="revealGlideDown" trigger="mount" inline={false}>
+      <AnimatedHeader
+        variant="blur"
+        menuBreakpoint="tablet"
+        navLabel="Main"
+        navAlign="start"
+        width="wide"
+        brand={
+          <MaskedAnimation variant="revealClipUp" inline delay={0.15}>
+            <MaskedBrand name="Masked Components" badge="v2" />
+          </MaskedAnimation>
+        }
+        links={LINKS.map((link) => ({
+          ...link,
+          active: link.href === '/' ? pathname === '/' : pathname.startsWith(link.href)
+        }))}
+        search={
+          <MaskedAnimation variant="revealClipUp" inline delay={0.45}>
+            <SiteSearchField fullWidth />
+          </MaskedAnimation>
+        }
+        mobileActions={<CopyButton text={INSTALL_COMMAND} label="Install" />}
+        actions={
+          <>
+            <MaskedAnimation variant="revealClipUp" inline delay={0.55}>
+              <CopyButton text={INSTALL_COMMAND} label="Install" />
+            </MaskedAnimation>
+            <MaskedAnimation variant="revealClipUp" inline delay={0.65}>
+              <MaskedButton
+                variant="ghost"
+                size="sm"
+                shape="square"
+                href="https://github.com/RNT13/masked-components"
+                target="_blank"
+                rel="noopener noreferrer"
+                leftIcon={<FaGithub />}
+                aria-label="GitHub"
+              />
+            </MaskedAnimation>
+            <MaskedAnimation variant="revealClipUp" inline delay={0.75}>
+              <ThemeSwitcher />
+            </MaskedAnimation>
+          </>
+        }
+      />
+    </MaskedAnimation>
   )
 }

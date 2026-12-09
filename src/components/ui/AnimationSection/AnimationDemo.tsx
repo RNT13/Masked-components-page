@@ -3,9 +3,8 @@
 import { useEffect, useState } from 'react'
 import { useInView } from '@/hooks/masked-hooks/useInView'
 import { useMediaQuery } from '@/hooks/masked-hooks/useMediaQuery'
-import { animationRegistry, type AnimationName } from '@/styles/MaskedAnimations/AnimationRegistry'
-import '@/styles/MaskedAnimations/registerAnimationProperties'
 import { AnimBox, AnimCell } from './AnimationSection.styles'
+import { AnimationName, animationRegistry } from '@/styles/MaskedAnimations/registry/AnimationRegistry'
 
 export type AnimationFamily = 'reveal' | 'continuous' | 'oneShot' | 'controlled'
 

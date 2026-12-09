@@ -328,6 +328,7 @@ export function MaskedTable<T extends object>(props: MaskedTableProps<T>) {
               return (
                 <BodyRow
                   key={key}
+                  data-mc-item
                   $variant={variant}
                   $clickable={Boolean(onRowClick)}
                   $selected={isSelected}
