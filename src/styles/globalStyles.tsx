@@ -3,15 +3,6 @@
 import styled, { createGlobalStyle } from 'styled-components'
 import { maskedTheme, media } from './MaskedThemes/MaskedThemes'
 
-/* ============================================================
- * ESCALA DE ESPAÇAMENTO (H1)
- * - Base 4/8px: usar theme.spacing.* (xs=4 … 3xl=64) — nunca px soltos.
- * - Ritmo vertical de seção: 64px desktop / 48px mobile
- *   (MaskedSection já implementa via spacing['3xl']/['2xl']).
- * - Gap interno padrão de cards/grids: 24px (spacing.lg).
- * - Container da página: 1200px (ver .container abaixo).
- * ============================================================ */
-
 export const GlobalStyles = createGlobalStyle`
   *, *::before, *::after { box-sizing: border-box; }
   * { margin: 0; padding: 0; }
@@ -19,7 +10,6 @@ export const GlobalStyles = createGlobalStyle`
   html { scroll-behavior: smooth; }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
-  /* mobile: base de rem ~6% menor — reduz tudo que usa rem */
   ${media.mobile} {
     html { font-size: 15px; }
   }
@@ -28,15 +18,58 @@ export const GlobalStyles = createGlobalStyle`
     background: ${({ theme }) => theme.colors.primaryColor ?? maskedTheme.colors.baseBlack.base};
     color: ${({ theme }) => theme.colors.textColor ?? maskedTheme.colors.baseBlue.light30};
     font-family: var(--primary-font, system-ui), system-ui, sans-serif;
-    line-height: 1.5;
+    line-height: ${({ theme }) => theme.lineHeight.normal};
     -webkit-font-smoothing: antialiased;
-    transition: background 0.3s ease, color 0.3s ease;
+    text-rendering: optimizeLegibility;
+    transition: background ${({ theme }) => theme.transition.default},
+                color ${({ theme }) => theme.transition.default};
   }
 
   button, input, textarea, select { font-family: inherit; }
 
+  ::selection {
+    background: ${({ theme }) => theme.colors.accentColor};
+    color: ${({ theme }) => theme.colors.primaryColor};
+  }
+
+  :focus-visible {
+    outline: 2px solid ${({ theme }) => theme.colors.accentColor};
+    outline-offset: 2px;
+    border-radius: ${({ theme }) => theme.radius.xs};
+  }
+
+  code, pre, kbd, samp {
+    font-family: var(--mono-font, ui-monospace, monospace);
+  }
+
+  kbd {
+    display: inline-flex;
+    align-items: center;
+    padding: 0 ${({ theme }) => theme.spacing.sm};
+    min-height: 1.375rem;
+    border: 1px solid ${({ theme }) => theme.colors.borderColor};
+    border-bottom-width: 2px;
+    border-radius: ${({ theme }) => theme.radius.xs};
+    background: ${({ theme }) => theme.colors.tertiaryColor};
+    color: ${({ theme }) => theme.colors.textMuted};
+    font-size: ${({ theme }) => theme.fontSize.xs};
+    line-height: 1;
+  }
+
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-thumb {
+    background: ${({ theme }) => theme.colors.borderColor};
+    border-radius: ${({ theme }) => theme.radius.full};
+    border: 2px solid ${({ theme }) => theme.colors.primaryColor};
+  }
+  ::-webkit-scrollbar-track { background: transparent; }
+
   .container {
-    width: min(100% - 2rem, 1200px);
+    width: min(100% - 2rem, ${({ theme }) => theme.grid.maxWidth});
+    margin-inline: auto;
+  }
+  .container-wide {
+    width: min(100% - 2rem, ${({ theme }) => theme.grid.maxWidthXl});
     margin-inline: auto;
   }
 
@@ -44,25 +77,26 @@ export const GlobalStyles = createGlobalStyle`
   .svgBlue  { color: ${({ theme }) => theme.colors.accentColor};  font-size: ${maskedTheme.fontSize['2xl']}; }
 `
 
+/* ---------- overlays / utilitários legados ---------- */
+
 export const OverlayBlur = styled.div`
   position: absolute;
   inset: 0;
   backdrop-filter: blur(5px);
-  z-index: 100;
+  z-index: ${({ theme }) => theme.zIndex.dropdown};
 `
 
 export const OverlayDarck = styled.div`
   position: absolute;
   inset: 0;
   background-color: rgba(0, 0, 0, 0.6);
-  z-index: 10;
+  z-index: ${({ theme }) => theme.zIndex.raised};
 `
 
 export const CloseButton = styled.button`
   position: absolute;
   top: 0;
   right: 0;
-  margin: 0;
   padding: 0;
   border: transparent;
   border-radius: 50%;
@@ -74,27 +108,29 @@ export const CloseButton = styled.button`
   &:hover { color: ${({ theme }) => theme.colors.textColor ?? 'inherit'}; }
 `
 
+/* ---------- tipografia compartilhada ---------- */
+
 export const TitleH2 = styled.h2`
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: ${({ theme }) => theme.spacing.md};
   font-size: ${({ theme }) => theme.fontSize['2xl']};
-  font-weight: 600;
+  font-weight: ${({ theme }) => theme.fontWeight.semibold};
+  letter-spacing: -0.02em;
   color: ${({ theme }) => theme.colors.textColor};
 
   svg { font-size: 35px; }
 
   ${media.mobile} {
     font-size: ${({ theme }) => theme.fontSize.xl};
-
     svg { font-size: 28px; }
   }
 `
 
 export const TitleH3 = styled.h3`
-  margin-bottom: 12px;
+  margin-bottom: ${({ theme }) => theme.spacing.md};
   font-size: ${({ theme }) => theme.fontSize.lg};
-  font-weight: 600;
+  font-weight: ${({ theme }) => theme.fontWeight.semibold};
   color: ${({ theme }) => theme.colors.textColor};
 
   ${media.mobile} {
@@ -102,57 +138,37 @@ export const TitleH3 = styled.h3`
   }
 `
 
-/** Texto de apoio (antes renderizava <h3>; agora é parágrafo). */
 export const MinorTextH4 = styled.p`
-  margin-bottom: 8px;
+  margin-bottom: ${({ theme }) => theme.spacing.sm};
   font-size: ${({ theme }) => theme.fontSize.sm};
-  font-weight: 400;
-  line-height: 1.6;
+  line-height: ${({ theme }) => theme.lineHeight.relaxed};
   color: ${({ theme }) => theme.colors.textMuted ?? theme.colors.textColor};
 `
 
 export const GradientTextH2 = styled.h2`
-  font-size: 2rem;
-  font-weight: 700;
-  background: linear-gradient(
-  360deg,
-  ${({ theme }) => theme.colors.accentColor},
-  ${({ theme }) => theme.colors.secondaryColor ?? theme.colors.accentColor}
-);
+  font-size: ${({ theme }) => theme.fontSize['3xl']};
+  font-weight: ${({ theme }) => theme.fontWeight.bold};
+  letter-spacing: -0.02em;
+  background: ${({ theme }) => theme.colors.accentGradient};
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 
   ${media.mobile} {
-    font-size: 1.5rem;
+    font-size: ${({ theme }) => theme.fontSize['2xl']};
   }
 `
 
 export const GradientSpan = styled.span`
-  font-size: 1.8rem;
-  font-weight: 700;
-  background: linear-gradient(
-  135deg,
-  ${({ theme }) => theme.colors.accentColor},
-  ${({ theme }) => theme.colors.secondaryColor ?? theme.colors.accentColor}
-);
+  font-size: ${({ theme }) => theme.fontSize['2xl']};
+  font-weight: ${({ theme }) => theme.fontWeight.bold};
+  background: ${({ theme }) => theme.colors.accentGradient};
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 
-  &:hover {
-    background: linear-gradient(
-  360deg,
-  ${({ theme }) => theme.colors.secondaryColor ?? theme.colors.accentColor},
-  ${({ theme }) => theme.colors.accentColor}
-);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-
   ${media.mobile} {
-    font-size: 1.4rem;
+    font-size: ${({ theme }) => theme.fontSize.xl};
   }
 `
 

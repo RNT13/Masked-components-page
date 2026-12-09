@@ -1,6 +1,6 @@
 import { renderWithProviders } from '@/tests/renderWithProviders'
 import { screen } from '@testing-library/react'
-import Header from './Header'
+import Header from './SiteHeader'
 
 jest.mock('@/styles/MaskedAnimations/AnimationProvider', () => ({
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
