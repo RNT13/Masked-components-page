@@ -209,6 +209,7 @@ export function MaskedCombobox({
               return (
                 <OptionRow
                   key={item.id}
+                  data-mc-item
                   id={`${listboxId}-opt-${i}`}
                   role="option"
                   aria-selected={isSelected}

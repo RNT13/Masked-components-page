@@ -1,6 +1,6 @@
-import { animationRegistry } from '@/styles/MaskedAnimations/AnimationRegistry'
 import { maskedThemeConfig } from '@/styles/MaskedThemes/MaskedThemes'
 import { BUTTON_VARIANTS, CARD_VARIANTS, INPUT_VARIANTS } from './variants'
+import { animationRegistry } from '@/styles/MaskedAnimations/registry/AnimationRegistry'
 
 const DEPRECATED = new Set(['revealFadeOutDown', 'controlledColapse'])
 const animationNames = Object.keys(animationRegistry).filter(n => !DEPRECATED.has(n))

@@ -214,6 +214,7 @@ export function SelectInput(props: Props) {
             {options.map((option, index) => (
               <SelectOption
                 key={option.value}
+                data-mc-item
                 id={optionId(index)}
                 ref={(el) => {
                   optionRefs.current[index] = el

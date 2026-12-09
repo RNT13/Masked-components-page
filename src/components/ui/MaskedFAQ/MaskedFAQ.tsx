@@ -50,6 +50,7 @@ export function MaskedFAQ(props: MaskedFAQProps) {
         {items.map((item, index) => (
           <FAQDetails
             key={item.id ?? item.question}
+            data-mc-item
             $variant={variant}
             name={multiple ? undefined : groupName}
             open={open.has(index) || undefined}

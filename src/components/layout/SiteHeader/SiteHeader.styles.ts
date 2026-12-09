@@ -1,43 +1,45 @@
 'use client'
 
-import styled from 'styled-components'
-import { media } from '@/styles/MaskedThemes/MaskedThemes'
+import styled, { keyframes } from 'styled-components'
+import { MaskedHeader } from '@/components/ui/MaskedHeader/MaskedHeader'
 
-export const Brand = styled.a`
-  display: inline-flex;
-  align-items: center;
-  gap: ${({ theme }) => theme.spacing.sm};
-  color: inherit;
-  font-weight: ${({ theme }) => theme.fontWeight.semibold};
-  font-size: ${({ theme }) => theme.fontSize.md};
-  letter-spacing: -0.01em;
-  text-decoration: none;
-  white-space: nowrap;
+const linkReveal = keyframes`
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 `
 
-export const BrandMark = styled.span`
-  display: grid;
-  place-items: center;
-  width: 1.75rem;
-  height: 1.75rem;
-  border-radius: ${({ theme }) => theme.radius.sm};
-  background: ${({ theme }) => theme.colors.accentGradient};
-  color: ${({ theme }) => theme.colors.basePureWhite.base};
-  font-family: var(--mono-font, monospace);
-  font-size: ${({ theme }) => theme.fontSize.sm};
-  font-weight: ${({ theme }) => theme.fontWeight.bold};
-`
+export const AnimatedHeader = styled(MaskedHeader)`
+  nav li {
+    opacity: 0;
+    animation: ${linkReveal} 0.35s ease-out forwards;
+  }
 
-export const VersionBadge = styled.span`
-  padding: 0 ${({ theme }) => theme.spacing.sm};
-  border: 1px solid ${({ theme }) => theme.colors.borderColor};
-  border-radius: ${({ theme }) => theme.radius.full};
-  color: ${({ theme }) => theme.colors.textMuted};
-  font-family: var(--mono-font, monospace);
-  font-size: ${({ theme }) => theme.fontSize['2xs']};
-  line-height: 1.25rem;
+  nav li:nth-child(1) {
+    animation-delay: 0.25s;
+  }
+  nav li:nth-child(2) {
+    animation-delay: 0.32s;
+  }
+  nav li:nth-child(3) {
+    animation-delay: 0.39s;
+  }
+  nav li:nth-child(4) {
+    animation-delay: 0.46s;
+  }
+  nav li:nth-child(n + 5) {
+    animation-delay: 0.53s;
+  }
 
-  ${media.tablet} {
-    display: none;
+  @media (prefers-reduced-motion: reduce) {
+    nav li {
+      opacity: 1;
+      animation: none;
+    }
   }
 `

@@ -14,6 +14,7 @@ import { DataSection } from '@/components/ui/DataSection/DataSection'
 import FormsSection from '@/components/ui/FormsSection/FormsSection'
 import { MarketingSection } from '@/components/ui/MarketingSection/MarketingSection'
 import { OverlaysIISection } from '@/components/ui/OverlaysIISection/OverlaysIISection'
+import { MaskedAnimation } from '@/styles/MaskedAnimations'
 
 /* fora do componente: referência estável (o Tabs usa `items` em useEffect) */
 const ITEMS = [
@@ -38,7 +39,16 @@ export default function PlaygroundHub() {
       title="Playground"
       description="Every component below is the real thing, running live. Pick a tab, click, type, and switch the theme."
     >
-      <MaskedTabs variant='line' items={ITEMS} />
+      <MaskedAnimation
+        variant="revealBlurRise"
+        trigger="scroll"
+        once
+        delay={0.1}
+        stagger={0.04}
+        staggerSelector="[role='tab']"
+      >
+        <MaskedTabs variant="line" items={ITEMS} />
+      </MaskedAnimation>
     </MaskedSection>
   )
 }

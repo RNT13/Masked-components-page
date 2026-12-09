@@ -190,6 +190,7 @@ export function MaskedDropdownMenu({
             return (
               <MenuItemButton
                 key={entry.id}
+                data-mc-item
                 ref={(el) => {
                   itemRefs.current[i] = el
                 }}

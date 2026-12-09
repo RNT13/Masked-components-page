@@ -187,6 +187,7 @@ export function MaskedCommandPalette(props: MaskedCommandPaletteProps) {
                 return (
                   <Option
                     key={item.id}
+                    data-mc-item
                     id={optionId(index)}
                     role="option"
                     aria-selected={index === active}

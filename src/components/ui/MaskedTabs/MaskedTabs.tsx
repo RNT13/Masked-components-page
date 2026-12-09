@@ -162,6 +162,7 @@ export function MaskedTabs(props: MaskedTabsProps) {
                 ref={roving.registerItem(index, item.disabled)}
                 type="button"
                 role="tab"
+                data-mc-item
                 id={tabId(item.id)}
                 aria-selected={active}
                 aria-controls={panelId(item.id)}

@@ -10,7 +10,7 @@ jest.mock('next/navigation', () => ({
   useSelectedLayoutSegments: () => []
 }))
 
-jest.mock('@/styles/MaskedAnimations/AnimationProvider', () => ({
+jest.mock('@/styles/MaskedAnimations/provider/AnimationProvider', () => ({
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   AnimationProvider: ({ children }: any) => children
 }))

@@ -115,6 +115,7 @@ export function MaskedStepper(props: MaskedStepperProps) {
             return (
               <StepItemEl
                 key={step.id ?? step.label}
+                data-mc-item
                 $variant={variant}
                 aria-current={status === 'current' ? 'step' : undefined}
               >
