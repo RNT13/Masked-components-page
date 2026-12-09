@@ -75,17 +75,18 @@ function customTokens(color: string): Record<string, string> {
 
 const variantsCode = `import { MaskedButton } from '@/components/ui/MaskedButton/MaskedButton'
 
-<MaskedButton variant="default">Default</MaskedButton>
-<MaskedButton variant="outline">Outline</MaskedButton>
-<MaskedButton variant="ghost">Ghost</MaskedButton>
-<MaskedButton variant="link">Link</MaskedButton>
-<MaskedButton variant="gradient">Gradient</MaskedButton>
-<MaskedButton variant="neon">Neon</MaskedButton>
-<MaskedButton variant="soft">Soft</MaskedButton>`
+<MaskedButton variant="default" $isActive={isActive('v-default')} onClick={() => toggleActive('v-default')}>Default</MaskedButton>
+<MaskedButton variant="outline" $isActive={isActive('v-outline')} onClick={() => toggleActive('v-outline')}>Outline</MaskedButton>
+<MaskedButton variant="ghost" $isActive={isActive('v-ghost')} onClick={() => toggleActive('v-ghost')}>Ghost</MaskedButton>
+<MaskedButton variant="link" $isActive={isActive('v-link')} onClick={() => toggleActive('v-link')}>Link</MaskedButton>
+<MaskedButton variant="gradient" $isActive={isActive('v-gradient')} onClick={() => toggleActive('v-gradient')}>Gradient</MaskedButton>
+<MaskedButton variant="neon" $isActive={isActive('v-neon')} onClick={() => toggleActive('v-neon')}>Neon</MaskedButton>
+<MaskedButton variant="soft" $isActive={isActive('v-soft')} onClick={() => toggleActive('v-soft')}>Soft</MaskedButton>`
 
 const colorsCode = `// colorTheme: qualquer chave da paleta (ou preset registrado)
-<MaskedButton variant="default" colorTheme="baseGreen">Green</MaskedButton>
-<MaskedButton variant="gradient" colorTheme="baseRose">Rose</MaskedButton>
+<MaskedButton variant="default" colorTheme="baseGreen" $isActive={isActive('c-default')} onClick={() => toggleActive('c-default')}>Green</MaskedButton>
+<MaskedButton variant="gradient" colorTheme="baseRose" $isActive={isActive('c-gradient')} onClick={() => toggleActive('c-gradient')}>Rose</MaskedButton>
+<MaskedButton variant="neon" colorTheme="baseRose" $isActive={isActive('c-neon')} onClick={() => toggleActive('c-neon')}>Neon</MaskedButton>
 <MaskedButton variant="switch" colorTheme="baseTeal" switchLabel="Teal" />
 
 // tokens: overrides granulares (--mc-btn-*)
@@ -169,8 +170,18 @@ export function ButtonSection() {
   const [pr, setPr] = useState('create')
   const [colorKey, setColorKey] = useState<string>('baseGreen')
   const [custom, setCustom] = useState<string | null>(null)
+  const [activeIds, setActiveIds] = useState<Set<string>>(new Set())
 
   const click = (name: string) => () => setLastClicked(name)
+  const toggleActive = (id: string) => {
+    setActiveIds((prev) => {
+      const next = new Set(prev)
+      if (next.has(id)) next.delete(id)
+      else next.add(id)
+      return next
+    })
+  }
+  const isActive = (id: string) => activeIds.has(id)
 
   const themeProps: { colorTheme?: string; tokens?: Record<string, string> } = custom
     ? { tokens: customTokens(custom) }
@@ -208,13 +219,27 @@ export function ButtonSection() {
 
         <DemoCard title="Variants" code={variantsCode}>
           <PreviewRow>
-            <MaskedButton variant="default" onClick={click('default')}>Default</MaskedButton>
-            <MaskedButton variant="outline" onClick={click('outline')}>Outline</MaskedButton>
-            <MaskedButton variant="ghost" onClick={click('ghost')}>Ghost</MaskedButton>
-            <MaskedButton variant="link" onClick={click('link')}>Link</MaskedButton>
-            <MaskedButton variant="gradient" onClick={click('gradient')}>Gradient</MaskedButton>
-            <MaskedButton variant="neon" onClick={click('neon')}>Neon</MaskedButton>
-            <MaskedButton variant="soft" onClick={click('soft')}>Soft</MaskedButton>
+            <MaskedButton variant="default" $isActive={isActive('v-default')} onClick={() => toggleActive('v-default')}>
+              Default
+            </MaskedButton>
+            <MaskedButton variant="outline" $isActive={isActive('v-outline')} onClick={() => toggleActive('v-outline')}>
+              Outline
+            </MaskedButton>
+            <MaskedButton variant="ghost" $isActive={isActive('v-ghost')} onClick={() => toggleActive('v-ghost')}>
+              Ghost
+            </MaskedButton>
+            <MaskedButton variant="link" $isActive={isActive('v-link')} onClick={() => toggleActive('v-link')}>
+              Link
+            </MaskedButton>
+            <MaskedButton variant="gradient" $isActive={isActive('v-gradient')} onClick={() => toggleActive('v-gradient')}>
+              Gradient
+            </MaskedButton>
+            <MaskedButton variant="neon" $isActive={isActive('v-neon')} onClick={() => toggleActive('v-neon')}>
+              Neon
+            </MaskedButton>
+            <MaskedButton variant="soft" $isActive={isActive('v-soft')} onClick={() => toggleActive('v-soft')}>
+              Soft
+            </MaskedButton>
           </PreviewRow>
         </DemoCard>
 
@@ -251,13 +276,13 @@ export function ButtonSection() {
           </SwatchRow>
 
           <PreviewRow>
-            <MaskedButton variant="default" {...themeProps} onClick={click('color: default')}>
+            <MaskedButton variant="default" {...themeProps} $isActive={isActive('c-default')} onClick={() => toggleActive('c-default')}>
               Default
             </MaskedButton>
-            <MaskedButton variant="gradient" {...themeProps} onClick={click('color: gradient')}>
+            <MaskedButton variant="gradient" {...themeProps} $isActive={isActive('c-gradient')} onClick={() => toggleActive('c-gradient')}>
               Gradient
             </MaskedButton>
-            <MaskedButton variant="neon" {...themeProps} onClick={click('color: neon')}>
+            <MaskedButton variant="neon" {...themeProps} $isActive={isActive('c-neon')} onClick={() => toggleActive('c-neon')}>
               Neon
             </MaskedButton>
           </PreviewRow>
@@ -273,7 +298,7 @@ export function ButtonSection() {
           <PreviewRow>
             <MaskedButton
               variant="split"
-              colorTheme="baseGreen"
+              {...themeProps}
               options={PR_OPTIONS}
               selectedValue={pr}
               onOptionSelect={setPr}

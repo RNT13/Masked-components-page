@@ -2,23 +2,35 @@
 
 import { useCallback, useRef, useState } from 'react'
 import { FiCheck, FiCopy, FiTerminal } from 'react-icons/fi'
-import { STATS } from '@/components/layout/data/catalog'
-import { MaskedHero } from '@/components/ui/MaskedHero/MaskedHero'
+import { MaskedBadge } from '@/components/ui/MaskedBadge/MaskedBadge'
+import { MaskedButton } from '@/components/ui/MaskedButton/MaskedButton'
+import { MaskedCards } from '@/components/ui/MaskedCards/MaskedCards'
+import { MaskedDiv } from '@/components/ui/MaskedDiv/MaskedDiv'
+import { MaskedInput } from '@/components/ui/MaskedInput/MaskedInput'
+import { MaskedSection } from '@/components/ui/MaskedSection/MaskedSection'
+import { MaskedStack } from '@/components/ui/MaskedStack/MaskedStack'
 import { toast } from '@/components/ui/MaskedToaster/toast'
 import { MaskedAnimation } from '@/styles/MaskedAnimations/MaskedAnimation'
-import { FlagChip, FlagRow, HeroNote, InstallCommand } from './HeroSection.styles'
+import {
+  Eyebrow,
+  HeroSubtitle,
+  HeroTitle,
+  InstallCommand,
+  ProofItem,
+  Showcase,
+  ShowcaseForm,
+  ShowcaseGlow,
+  ShowcaseMain
+} from './HeroSection.styles'
+import { MaskedGrid } from '../MaskedGrid/MaskedGrid'
 
 const COMMAND = 'npx masked-components'
-
-/* flags reais de src/cli.ts — se o CLI mudar, mude aqui */
-const FLAGS = ['--all', '--dry-run', '--force', '--yes', '--pm npm | pnpm | yarn | bun', '--alias auto | keep | relative']
 
 async function copyCommand(): Promise<boolean> {
   try {
     await navigator.clipboard.writeText(COMMAND)
     return true
   } catch {
-    /* clipboard API falha fora de HTTPS/localhost — fallback legado */
     try {
       const ta = document.createElement('textarea')
       ta.value = COMMAND
@@ -52,59 +64,90 @@ export default function HeroSection() {
   }, [])
 
   return (
-    <MaskedHero
-      variant="centered"
-      title={
-        <MaskedAnimation inline variant="revealGlideUp" trigger="mount">
-          Polymorphic components, <span>copied into your project</span>
-        </MaskedAnimation>
-      }
-      description={
-        <MaskedAnimation inline variant="revealGlideUp" trigger="mount" delay={0.1} position="center">
-          Buttons, inputs, cards, overlays, toasts, animations and a theme engine. One command
-          copies the source into your app: you own the code, and React is the only runtime
-          requirement besides styled-components.
-        </MaskedAnimation>
-      }
-      actions={
-        <MaskedAnimation inline variant="revealGlideUp" trigger="mount" delay={0.2} position="center">
-          <InstallCommand
-            type="button"
-            onClick={handleCopy}
-            $copied={copied}
-            aria-label={`Copy install command: ${COMMAND}`}
-          >
-            <FiTerminal aria-hidden />
-            <code>{COMMAND}</code>
-            {copied ? <FiCheck aria-hidden data-check /> : <FiCopy aria-hidden />}
-          </InstallCommand>
-        </MaskedAnimation>
-      }
-    >
-      <MaskedAnimation variant="revealGlideUp" trigger="mount" delay={0.3} position="center">
-        <FlagRow aria-label="CLI flags">
-          {FLAGS.map((flag) => (
-            <FlagChip key={flag}>{flag}</FlagChip>
-          ))}
-        </FlagRow>
-      </MaskedAnimation>
+    <MaskedSection paddingY="4xl" contained={false}>
+      <MaskedGrid variant="equal" cols={2} gap="3xl">
+        <MaskedStack gap="lg" align='initial'>
+          <MaskedAnimation inline variant="revealGlideUp" trigger="mount">
+            <Eyebrow>Open source · React · TypeScript</Eyebrow>
+          </MaskedAnimation>
 
-      <MaskedAnimation variant="revealGlideUp" trigger="mount" delay={0.4} position="center">
-        <HeroNote>
-          Detects Next.js, Vite and CRA, your package manager and TypeScript. Resolves internal
-          dependencies, rewrites <code>@/</code> imports when needed, and never overwrites your
-          edits without <code>--force</code>. Destinations are configurable in{' '}
-          <code>masked.config.json</code>.
-        </HeroNote>
-      </MaskedAnimation>
+          <MaskedAnimation inline variant="revealGlideUp" trigger="mount" delay={0.08}>
+            <HeroTitle>Build interfaces with freedom.</HeroTitle>
+          </MaskedAnimation>
 
-      <MaskedAnimation variant="revealFadeInUp" trigger="mount" delay={0.1} position="center">
-        <HeroNote>
-          {STATS.packages} installable packages: {STATS.buttonVariants} button variants,{' '}
-          {STATS.inputVariants} inputs, {STATS.cardVariants} cards, {STATS.animations} animations
-          and {STATS.themes} themes.
-        </HeroNote>
-      </MaskedAnimation>
-    </MaskedHero>
+          <MaskedAnimation inline variant="revealGlideUp" trigger="mount" delay={0.16}>
+            <HeroSubtitle>
+              Customizable React + TypeScript components installed straight into your
+              project by a CLI. You own the source — themes, tokens and variants included.
+            </HeroSubtitle>
+          </MaskedAnimation>
+
+          <MaskedAnimation inline variant="revealGlideUp" trigger="mount" delay={0.24}>
+            <MaskedStack variant="inline" gap="md" wrap>
+              <MaskedButton variant="gradient" size="lg" href="/components">
+                Explore Components
+              </MaskedButton>
+              <MaskedButton variant="outline" size="lg" href="/docs/getting-started">
+                Get Started
+              </MaskedButton>
+            </MaskedStack>
+          </MaskedAnimation>
+
+          <MaskedAnimation inline variant="revealGlideUp" trigger="mount" delay={0.32}>
+            <InstallCommand
+              type="button"
+              onClick={handleCopy}
+              $copied={copied}
+              aria-label={`Copy install command: ${COMMAND}`}
+            >
+              <FiTerminal aria-hidden />
+              <code>{COMMAND}</code>
+              {copied ? <FiCheck aria-hidden /> : <FiCopy aria-hidden />}
+            </InstallCommand>
+          </MaskedAnimation>
+
+          <MaskedAnimation inline variant="revealGlideUp" trigger="mount" delay={0.4}>
+            <MaskedStack variant="inline" gap="md" divider wrap>
+              <ProofItem>Copy into your project</ProofItem>
+              <ProofItem>No runtime dependency</ProofItem>
+              <ProofItem>React + TypeScript</ProofItem>
+            </MaskedStack>
+          </MaskedAnimation>
+        </MaskedStack>
+
+        <MaskedAnimation variant="revealFadeInUp" trigger="mount" delay={0.2}>
+          <Showcase aria-hidden>
+            <ShowcaseGlow />
+            <ShowcaseMain>
+              <MaskedCards
+                $variant="pricing"
+                planName="Pro"
+                price={29}
+                priceFormat={{ locale: 'en-US', currency: 'USD' }}
+                features={[{ label: 'All components' }, { label: 'Theme engine' }]}
+                appearance="elevated"
+              />
+            </ShowcaseMain>
+
+            <ShowcaseForm>
+              <MaskedDiv variant="glass" padding="lg" fullWidth>
+                <MaskedStack gap="md">
+                  <MaskedInput variant="search" label="Search" placeholder="Search components…" />
+                  <MaskedStack variant="inline" gap="sm" align="center">
+                    <MaskedButton variant="default" size="sm">
+                      Deploy
+                    </MaskedButton>
+                    <MaskedButton variant="ghost" size="sm">
+                      Cancel
+                    </MaskedButton>
+                    <MaskedBadge variant="soft">beta</MaskedBadge>
+                  </MaskedStack>
+                </MaskedStack>
+              </MaskedDiv>
+            </ShowcaseForm>
+          </Showcase>
+        </MaskedAnimation>
+      </MaskedGrid>
+    </MaskedSection>
   )
 }
