@@ -69,6 +69,8 @@ export function MaskedSidebar(props: MaskedSidebarProps) {
     as,
     variant = 'fixed',
     items,
+    itemAnimation = 'none',
+    itemStagger = 0.08,
     groups,
     activeId,
     defaultActiveId,
@@ -130,7 +132,7 @@ export function MaskedSidebar(props: MaskedSidebarProps) {
       {sections.map((section, sectionIndex) => (
         <div key={sectionIndex} data-mc-group>
           {section.title != null && !compact && <GroupTitle>{section.title}</GroupTitle>}
-          <SidebarList>
+          <SidebarList $itemAnimation={itemAnimation} $itemStagger={itemStagger}>
             {section.items.map((item) => {
               const active = item.id === currentActive
               const content = (
