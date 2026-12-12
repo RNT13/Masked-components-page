@@ -4,7 +4,11 @@ import { useRouter } from 'next/navigation'
 import { useMemo, useRef, useState } from 'react'
 import styled from 'styled-components'
 import { MaskedInput } from '@/components/ui/MaskedInput/MaskedInput'
-import { CATALOG, type CatalogEntry } from '@/components/layout/data/catalog'
+import {
+  REGISTRY,
+  CATEGORY_LABELS,
+  type RegistryItem,
+} from '@/components/layout/data/registry'
 
 const FieldWrap = styled.div<{ $full?: boolean }>`
   position: relative;
@@ -61,7 +65,7 @@ export function SiteSearchField({ fullWidth = false }: { fullWidth?: boolean }) 
   const [open, setOpen] = useState(false)
   const wrapRef = useRef<HTMLDivElement>(null)
 
-  const data = useMemo(() => CATALOG, [])
+  const data = useMemo(() => REGISTRY, [])
 
   return (
     <FieldWrap
@@ -76,7 +80,7 @@ export function SiteSearchField({ fullWidth = false }: { fullWidth?: boolean }) 
         name="site-search"
         placeholder="Search components…"
         data={data}
-        searchFields={['title', 'summary', 'id']}
+        searchFields={['label', 'description', 'id']}
         showResultCount={false}
         onChange={() => setOpen(true)}
         onSearch={() => setOpen(true)}
@@ -84,7 +88,7 @@ export function SiteSearchField({ fullWidth = false }: { fullWidth?: boolean }) 
         {(state) =>
           open && state.isFiltering ? (
             <ResultsList role="listbox">
-              {state.filteredData.slice(0, 8).map((entry: CatalogEntry) => (
+              {state.filteredData.slice(0, 8).map((entry: RegistryItem) => (
                 <ResultItem key={entry.id}>
                   <a
                     href={`/components/${entry.id}`}
@@ -94,8 +98,10 @@ export function SiteSearchField({ fullWidth = false }: { fullWidth?: boolean }) 
                       router.push(`/components/${entry.id}`)
                     }}
                   >
-                    {entry.title}
-                    <small>{entry.summary}</small>
+                    {entry.label}
+                    <small>
+                      {CATEGORY_LABELS[entry.category]} — {entry.id}
+                    </small>
                   </a>
                 </ResultItem>
               ))}

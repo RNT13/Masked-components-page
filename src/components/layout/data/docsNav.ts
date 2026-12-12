@@ -1,9 +1,30 @@
 import type { SidebarItem } from '@/components/ui/MaskedSidebar/MaskedSidebar.types'
+import { CATEGORY_LABELS, REGISTRY, type RegistryCategory } from './registry'
 
 export type DocsNavGroup = {
   title: string
   items: SidebarItem[]
 }
+
+/** Ids que possuem guia dedicado — a nav aponta para o guia, não para o detalhe genérico. */
+export const COMPONENT_GUIDES: Record<string, string> = {
+  'masked-sidebar': '/docs/sidebar',
+  'masked-input': '/docs/input'
+}
+
+const componentHref = (id: string) => COMPONENT_GUIDES[id] ?? `/docs/components/${id}`
+
+/** Ordem das categorias na sidebar. */
+const CATEGORY_ORDER: RegistryCategory[] = ['core', 'layout', 'page', 'forms', 'app', 'marketing', 'foundations', 'hooks', 'preset']
+
+const componentGroups: DocsNavGroup[] = CATEGORY_ORDER.map(category => ({
+  title: `Components — ${CATEGORY_LABELS[category]}`,
+  items: REGISTRY.filter(item => item.category === category).map(item => ({
+    id: componentHref(item.id),
+    label: item.label,
+    href: componentHref(item.id)
+  }))
+})).filter(group => group.items.length > 0)
 
 export const DOCS_NAV: DocsNavGroup[] = [
   {
@@ -30,14 +51,7 @@ export const DOCS_NAV: DocsNavGroup[] = [
       { id: '/docs/cli', label: 'CLI Reference', href: '/docs/cli' }
     ]
   },
-  {
-    title: 'Components',
-    items: [
-      { id: '/docs/sidebar', label: 'Sidebar', href: '/docs/sidebar' },
-      { id: '/docs/input', label: 'Input', href: '/docs/input' }
-      // próximas páginas de componentes entram aqui
-    ]
-  },
+  ...componentGroups,
   {
     title: 'Project',
     items: [

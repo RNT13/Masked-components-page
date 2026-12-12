@@ -12,7 +12,7 @@ import { MaskedAnimation } from '@/styles/MaskedAnimations'
 export function DocArticle({ children }: { children: ReactNode }) {
   return (
     <MaskedDiv as="article" fullWidth style={{ maxWidth: '46rem' }}>
-      <MaskedAnimation trigger='scroll' variant='revealFadeInLeft' staggerTarget='children'>
+      <MaskedAnimation trigger='scroll' variant='revealFadeInLeft' target='children'>
         <MaskedStack gap="2xl" fullWidth>
           {children}
         </MaskedStack>
@@ -24,10 +24,10 @@ export function DocArticle({ children }: { children: ReactNode }) {
 export function DocHeader({ title, description }: { title: string; description?: string }) {
   return (
     <MaskedStack gap="sm" fullWidth>
-      <MaskedAnimation trigger='scroll' variant='revealFadeInLeft' staggerTarget='children'>
+      <MaskedAnimation trigger='scroll' variant='revealFadeInLeft' target='children'>
         <Title>{title}</Title>
       </MaskedAnimation>
-      <MaskedAnimation trigger='scroll' variant='revealFadeInLeft' staggerTarget='children'>
+      <MaskedAnimation trigger='scroll' variant='revealFadeInLeft' target='children'>
         {description && <Description>{description}</Description>}
       </MaskedAnimation>
     </MaskedStack>
@@ -37,7 +37,7 @@ export function DocHeader({ title, description }: { title: string; description?:
 export function DocSection({ title, children }: { title: string; children: ReactNode }) {
   return (
     <MaskedSection variant="plain" title={title} paddingY="md" contained={false}>
-      <MaskedAnimation trigger='scroll' variant='revealFadeInLeft' staggerTarget='children'>
+      <MaskedAnimation trigger='scroll' variant='revealFadeInLeft' target='children'>
         <ArticleBody>{children}</ArticleBody>
       </MaskedAnimation>
     </MaskedSection>
@@ -47,10 +47,10 @@ export function DocSection({ title, children }: { title: string; children: React
 export function DocSub({ title, children }: { title: string; children: ReactNode }) {
   return (
     <MaskedStack gap="xs" fullWidth>
-      <MaskedAnimation trigger='scroll' variant='revealFadeInLeft' staggerTarget='children'>
+      <MaskedAnimation trigger='scroll' variant='revealFadeInLeft' target='children'>
         <strong>{title}</strong>
       </MaskedAnimation>
-      <MaskedAnimation trigger='scroll' variant='revealFadeInLeft' staggerTarget='children'>
+      <MaskedAnimation trigger='scroll' variant='revealFadeInLeft' target='children'>
         {children}
       </MaskedAnimation>
     </MaskedStack>
@@ -59,7 +59,7 @@ export function DocSub({ title, children }: { title: string; children: ReactNode
 
 export function DocCallout({ children }: { children: ReactNode }) {
   return (
-    <MaskedAnimation trigger='scroll' variant='revealFadeInLeft' staggerTarget='children'>
+    <MaskedAnimation trigger='scroll' variant='revealFadeInLeft' target='children'>
       <MaskedDiv variant="outlined" colorTheme="accent" padding="md" fullWidth>
         <CalloutText>{children}</CalloutText>
       </MaskedDiv>
@@ -77,7 +77,7 @@ export function DocPrevNext({
   return (
     <MaskedDiv direction="row" justify="space-between" gap="md" padding="lg" fullWidth>
       {prev ? (
-        <MaskedAnimation trigger='scroll' variant='revealFadeInRight' staggerTarget='children' >
+        <MaskedAnimation trigger='scroll' variant='revealFadeInRight' target='children' >
           <MaskedButton variant="ghost" size="sm" href={prev.href} leftIcon={<RiArrowLeftLine />}>
             {prev.label}
           </MaskedButton>
@@ -86,7 +86,7 @@ export function DocPrevNext({
         <span />
       )}
       {next ? (
-        <MaskedAnimation trigger='scroll' variant='revealFadeInLeft' staggerTarget='children' >
+        <MaskedAnimation trigger='scroll' variant='revealFadeInLeft' target='children' >
           <MaskedButton variant="ghost" size="sm" href={next.href} rightIcon={<RiArrowRightLine />}>
             {next.label}
           </MaskedButton>

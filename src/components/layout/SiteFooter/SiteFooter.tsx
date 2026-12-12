@@ -21,7 +21,7 @@ export default function SiteFooter() {
       once
       threshold={0.1}
       stagger={0.05}
-      staggerTarget="items"
+      target="items"
     >
       <MaskedFooter
         variant="columns"
@@ -64,7 +64,7 @@ export default function SiteFooter() {
             once
             delay={0.4}
             stagger={0.08}
-            staggerTarget="children"
+            target="children"
           >
             <SocialRow>
               <MaskedButton variant="ghost" size="sm" shape="square" href="https://github.com/RNT13/masked-components" target="_blank" rel="noopener noreferrer" leftIcon={<FaGithub />} aria-label="GitHub" />

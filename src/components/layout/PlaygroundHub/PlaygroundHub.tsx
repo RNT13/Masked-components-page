@@ -44,7 +44,7 @@ export default function PlaygroundHub() {
         trigger="scroll"
         once
         stagger={0.03}
-        staggerTarget='tabs'
+        target='tabs'
       >
         <MaskedTabs variant="line" items={ITEMS} />
       </MaskedAnimation>
