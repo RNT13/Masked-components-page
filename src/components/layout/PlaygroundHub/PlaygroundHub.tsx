@@ -43,7 +43,6 @@ export default function PlaygroundHub() {
         variant="revealBlurRise"
         trigger="scroll"
         once
-        delay={0.01}
         stagger={0.03}
         staggerTarget='tabs'
       >
