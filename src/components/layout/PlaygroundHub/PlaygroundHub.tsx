@@ -43,9 +43,8 @@ export default function PlaygroundHub() {
         variant="revealBlurRise"
         trigger="scroll"
         once
-        delay={0.1}
-        stagger={0.04}
-        staggerSelector="[role='tab']"
+        stagger={0.03}
+        staggerTarget='tabs'
       >
         <MaskedTabs variant="line" items={ITEMS} />
       </MaskedAnimation>
