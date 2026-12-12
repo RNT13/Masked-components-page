@@ -71,7 +71,7 @@ export default function ValuePropsSection() {
       trigger="scroll"
       once
       stagger={0.08}
-      staggerSelector="ul > li"
+      target='items'
       delay={0.25}
     >
       <MaskedFeatures
