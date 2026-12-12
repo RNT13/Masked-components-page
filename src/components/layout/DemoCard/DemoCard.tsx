@@ -21,11 +21,11 @@ export function DemoCard({ title, description, code, codeTitle, stacked, childre
     <MaskedAnimation inline variant="revealGlideRight" trigger="scroll" delay={0.01}>
       <MaskedCards $variant="feature" title={title} description={description} appearance="elevated" fullWidth>
         <Split $stacked={stacked}>
-          <MaskedAnimation variant="revealGlideRight" trigger="scroll" once delay={0.01} stagger={0.03} staggerTarget='children'>
+          <MaskedAnimation variant="revealGlideRight" trigger="scroll" once delay={0.01} stagger={0.03} target='children'>
             <Preview>{children}</Preview>
           </MaskedAnimation>
 
-          <MaskedAnimation variant="revealGlideLeft" trigger="scroll" once delay={0.01} stagger={0.03} staggerTarget='children'>
+          <MaskedAnimation variant="revealGlideLeft" trigger="scroll" once delay={0.01} stagger={0.03} target='children'>
             <CodeBlock title={codeTitle ?? title} code={code} />
           </MaskedAnimation>
         </Split>

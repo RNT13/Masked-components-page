@@ -36,7 +36,7 @@ const SkeletonPreview: ComponentType = () => (
 
 const InputPreview: ComponentType = () => (
   <MaskedStack gap="md" style={{ maxWidth: 320 }}>
-    <MaskedInput variant="textarea" label="Name" placeholder="Ada Lovelace" />
+    <MaskedInput variant="default" label="Name" placeholder="Ada Lovelace" />
     <MaskedInput variant="password" label="Password" />
   </MaskedStack>
 )

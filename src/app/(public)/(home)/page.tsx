@@ -1,6 +1,5 @@
 'use client'
 
-import PlaygroundHub from '@/components/layout/PlaygroundHub/PlaygroundHub'
 import DisclaimerSection from '@/components/ui/DisclaimerSection/DisclaimerSection'
 import EcosystemSection from '@/components/ui/EcosystemSection/EcosystemSection'
 import FeaturedSection from '@/components/ui/FeaturedSection/FeaturedSection'
@@ -18,7 +17,6 @@ export default function Home() {
         <InstallSection />
         <FeaturedSection />
         <EcosystemSection />
-        <PlaygroundHub />
         <DisclaimerSection />
       </HomeContent>
     </HomeContainer>

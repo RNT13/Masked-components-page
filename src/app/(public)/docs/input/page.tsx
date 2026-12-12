@@ -23,21 +23,21 @@ export default function DocsInput() {
         </DocParagraph>
         <CodeBlock
           title="tsx"
-          code={`<MaskedInput  
-  variant="search"  
-  data={products}  
-  searchFields={['name', 'description']}  
-  filterField="status"  
-  filterLabels={{ active: 'Active', archived: 'Archived' }}  
-  sortOptions={[  
-    { key: 'price_desc', label: 'Highest price', field: 'price', direction: 'desc', type: 'number' }  
-  ]}  
->  
-  {(state) => (  
-    <ul>  
-      {state.filteredData.map((p) => <li key={p.id}>{p.name}</li>)}  
-    </ul>  
-  )}  
+          code={`<MaskedInput
+  variant="search"
+  data={products}
+  searchFields={['name', 'description']}
+  filterField="status"
+  filterLabels={{ active: 'Active', archived: 'Archived' }}
+  sortOptions={[
+    { key: 'price_desc', label: 'Highest price', field: 'price', direction: 'desc', type: 'number' }
+  ]}
+>
+  {(state) => (
+    <ul>
+      {state.filteredData.map((p) => <li key={p.id}>{p.name}</li>)}
+    </ul>
+  )}
 </MaskedInput>`}
         />
         <DocSub title="How it works">
@@ -82,8 +82,8 @@ export default function DocsInput() {
       </DocSection>
       <DocPrevNext
         prev={{ label: 'Sidebar', href: '/docs/sidebar' }}
-        next={{ label: 'Hooks', href: '/docs/hooks' }}
+        next={{ label: 'Changelog', href: '/docs/changelog' }}
       />
     </DocArticle>
   )
-}  
+}

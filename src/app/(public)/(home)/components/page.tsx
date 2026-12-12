@@ -60,7 +60,7 @@ export default function ComponentsCatalog() {
             ) : (
               <MaskedGrid cols={3} gap="lg">
                 {state.filteredData.map((item) => (
-                  <CatalogCard key={item.id} href={`/components/${item.id}`}>
+                  <CatalogCard key={item.id} href={`/docs/components/${item.id}`}>
                     <MaskedDiv variant="outlined" padding="lg" fullWidth style={{ height: '100%' }}>
                       <MaskedStack gap="sm">
                         <MaskedStack direction="row" gap="sm" align="center">
