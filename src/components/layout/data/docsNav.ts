@@ -33,7 +33,8 @@ export const DOCS_NAV: DocsNavGroup[] = [
   {
     title: 'Components',
     items: [
-      { id: '/docs/sidebar', label: 'Sidebar', href: '/docs/sidebar' }
+      { id: '/docs/sidebar', label: 'Sidebar', href: '/docs/sidebar' },
+      { id: '/docs/input', label: 'Input', href: '/docs/input' }
       // próximas páginas de componentes entram aqui
     ]
   },
