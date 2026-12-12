@@ -15,6 +15,9 @@ import type { SidebarTokenOverrides } from './sidebarTokens'
  */
 export type SidebarVariant = 'fixed' | 'inline' | 'floating' | 'minimal' | 'solid' | 'glass' | 'rail'
 
+/** Animação de entrada dos itens. 'none' desativa. Default 'none'. */
+export type SidebarItemAnimation = 'none' | 'fade' | 'glideRight' | 'glideUp' | 'scaleIn'
+
 export type SidebarItem = {
   /** Identificador estável (usado em activeId/onActiveChange). */
   id: string
@@ -76,8 +79,14 @@ export type MaskedSidebarBaseProps = {
   /** Chamado ao fechar o drawer mobile (Esc, overlay ou ao escolher um item). */
   onMobileClose?: () => void
   /** Rótulo acessível da navegação. Default por locale ("Navegação lateral"/"Sidebar"). */
-  navLabel?: string
-  /** Paleta registrada ou chave da paleta; pinta o fundo com texto por contraste. */
+  navLabel?: string /**
+   * Anima os itens em cascata na montagem (e na abertura do drawer mobile).
+   * Não requer masked-animations — implementado via CSS interno.
+   * Respeita prefers-reduced-motion automaticamente.
+   */
+  itemAnimation?: SidebarItemAnimation
+  /** Intervalo em segundos entre cada item. Default 0.04. */
+  itemStagger?: number /** Paleta registrada ou chave da paleta; pinta o fundo com texto por contraste. */
   colorTheme?: ColorThemeName
   /** Overrides granulares de tokens --mc-sidebar-*. */
   tokens?: SidebarTokenOverrides
@@ -90,6 +99,12 @@ export type MaskedSidebarInternalProps = {
   $variant: SidebarVariant
   $collapsed: boolean
   $hideOnMobile: boolean
+}
+
+/** Transient props do nav/lista. */
+export type SidebarListInternalProps = {
+  $itemAnimation: SidebarItemAnimation
+  $itemStagger: number
 }
 
 export type MaskedSidebarProps = MaskedSidebarBaseProps & Omit<HTMLAttributes<HTMLElement>, keyof MaskedSidebarBaseProps | 'style' | 'children'>

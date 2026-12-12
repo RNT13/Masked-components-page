@@ -19,6 +19,7 @@ export function DocsSidebar({ mobileOpen, onMobileClose }: DocsSidebarProps) {
       collapsible={false}
       width="260px"
       topOffset='65px'
+      itemAnimation='glideRight'
       items={DOCS_FLAT}
       groups={DOCS_NAV}
       activeId={pathname}
