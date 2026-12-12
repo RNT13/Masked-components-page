@@ -1,9 +1,8 @@
-// src/components/layout/DocsSidebar/DocsSidebar.tsx
 'use client'
 
 import { usePathname } from 'next/navigation'
 import { MaskedSidebar } from '@/components/ui/MaskedSidebar/MaskedSidebar'
-import { DOCS_FLAT, DOCS_NAV } from '@/components/layout/data/docsNav'
+import { DOCS_NAV } from '@/components/layout/data/docsNav'
 
 type DocsSidebarProps = {
   mobileOpen?: boolean
@@ -18,12 +17,12 @@ export function DocsSidebar({ mobileOpen, onMobileClose }: DocsSidebarProps) {
       variant="glass"
       collapsible={false}
       width="260px"
-      topOffset='65px'
-      itemAnimation='glideRight'
-      items={DOCS_FLAT}
+      topOffset="65px"
       groups={DOCS_NAV}
       activeId={pathname}
       navLabel="Documentation"
+      itemAnimation="glideRight"
+      itemStagger={0.08}
       mobileOpen={mobileOpen}
       onMobileClose={onMobileClose}
     />

@@ -47,10 +47,12 @@ function Chevron() {
 /**
  * Navegação lateral com itens, grupos, colapso e modo mobile (Drawer).
  *
+ * Conteúdo: passe `items` (lista flat) OU `groups` (seções com título) —
+ * são mutuamente exclusivos em tempo de compilação.
+ *
  * Variantes: `fixed` (sticky + borda), `inline` (estática), `floating`
  * (card), `minimal` (transparente), `solid` (sticky sem borda), `glass`
- * (sticky translúcida) e `rail` (sempre recolhida, só ícones). Use `groups`
- * para separar itens em seções ou `items` para uma lista única.
+ * (sticky translúcida) e `rail` (sempre recolhida, só ícones).
  *
  * Estado: `activeId` e `collapsed` funcionam controlados ou não
  * (`defaultActiveId`/`defaultCollapsed`). `rail` ignora `collapsed` e
@@ -93,6 +95,13 @@ export function MaskedSidebar(props: MaskedSidebarProps) {
     style,
     ...rest
   } = props
+
+  if (process.env.NODE_ENV !== 'production' && items && groups) {
+    console.warn(
+      '[MaskedSidebar] `items` and `groups` were both provided. ' +
+      '`groups` takes precedence and `items` is ignored — pass only one of them.'
+    )
+  }
 
   const [innerActive, setInnerActive] = useState(defaultActiveId)
   const [innerCollapsed, setInnerCollapsed] = useState(defaultCollapsed)

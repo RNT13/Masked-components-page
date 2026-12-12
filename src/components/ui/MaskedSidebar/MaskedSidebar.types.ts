@@ -37,15 +37,29 @@ export type SidebarGroup = {
   items: SidebarItem[]
 }
 
+/** Conteúdo da sidebar: lista flat OU grupos — nunca os dois. */
+export type SidebarContentProps =
+  | {
+      /** Itens flat, sem seções. */
+      items: SidebarItem[]
+      groups?: never
+    }
+  | {
+      /** Itens agrupados com título de seção (desktop e drawer mobile). */
+      groups: SidebarGroup[]
+      items?: never
+    }
+  | {
+      /** Sidebar vazia (ex.: só header/footer). */
+      items?: never
+      groups?: never
+    }
+
 /** Props próprias do MaskedSidebar (API pública). */
 export type MaskedSidebarBaseProps = {
   /** Elemento renderizado (polimorfismo). Default 'aside'. */
   as?: ElementType
   variant?: SidebarVariant
-  /** Itens flat. Ignorado se `groups` for definido. */
-  items?: SidebarItem[]
-  /** Itens agrupados com título de seção (desktop e drawer mobile). */
-  groups?: SidebarGroup[]
   /** Item ativo (controlado). Sem ele, a sidebar guarda o ativo internamente. */
   activeId?: string
   defaultActiveId?: string
@@ -79,14 +93,16 @@ export type MaskedSidebarBaseProps = {
   /** Chamado ao fechar o drawer mobile (Esc, overlay ou ao escolher um item). */
   onMobileClose?: () => void
   /** Rótulo acessível da navegação. Default por locale ("Navegação lateral"/"Sidebar"). */
-  navLabel?: string /**
+  navLabel?: string
+  /**
    * Anima os itens em cascata na montagem (e na abertura do drawer mobile).
    * Não requer masked-animations — implementado via CSS interno.
    * Respeita prefers-reduced-motion automaticamente.
    */
   itemAnimation?: SidebarItemAnimation
-  /** Intervalo em segundos entre cada item. Default 0.04. */
-  itemStagger?: number /** Paleta registrada ou chave da paleta; pinta o fundo com texto por contraste. */
+  /** Intervalo em segundos entre cada item. Default 0.08. */
+  itemStagger?: number
+  /** Paleta registrada ou chave da paleta; pinta o fundo com texto por contraste. */
   colorTheme?: ColorThemeName
   /** Overrides granulares de tokens --mc-sidebar-*. */
   tokens?: SidebarTokenOverrides
@@ -107,4 +123,6 @@ export type SidebarListInternalProps = {
   $itemStagger: number
 }
 
-export type MaskedSidebarProps = MaskedSidebarBaseProps & Omit<HTMLAttributes<HTMLElement>, keyof MaskedSidebarBaseProps | 'style' | 'children'>
+export type MaskedSidebarProps = MaskedSidebarBaseProps &
+  SidebarContentProps &
+  Omit<HTMLAttributes<HTMLElement>, keyof MaskedSidebarBaseProps | 'style' | 'children'>
