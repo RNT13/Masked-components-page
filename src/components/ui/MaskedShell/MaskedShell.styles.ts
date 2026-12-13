@@ -121,7 +121,6 @@ export const ShellFooterSlot = styled.div`
   min-width: 0;
 `
 
-/** Link "pular para o conteúdo": invisível até receber foco do teclado. */
 export const SkipLink = styled.a`
   position: absolute;
   top: ${maskedTheme.spacing.sm};
@@ -134,10 +133,22 @@ export const SkipLink = styled.a`
   font-size: ${maskedTheme.fontSize.sm};
   font-weight: ${maskedTheme.fontWeight.semibold};
   text-decoration: none;
-  transform: translateY(-200%);
 
-  &:focus {
-    transform: translateY(0);
+  /* Visually hidden até receber foco — clip em vez de translateY,
+     que vazava para fora de containers com overflow visível (demos). */
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  white-space: nowrap;
+
+  &:focus-visible {
+    clip: auto;
+    clip-path: none;
+    width: auto;
+    height: auto;
+    overflow: visible;
     outline: 2px solid currentColor;
     outline-offset: 2px;
   }

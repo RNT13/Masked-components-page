@@ -1,14 +1,15 @@
 'use client'
 
-import { RequireLink } from '@/app/(public)/(home)/components/[id]/detailStyles'
 import { CodeBlock } from '@/components/layout/CodeBlock/CodeBlock'
 import { COMPONENT_PREVIEWS } from '@/components/layout/data/componentPreviews'
-import { COMPONENT_GUIDES, DOCS_FLAT } from '@/components/layout/data/docsNav'
+import { COMPONENT_GUIDES } from '@/components/layout/data/docsNav'
 import {
   CATEGORY_LABELS,
   getRegistryItem,
+  REGISTRY,
   type RegistryItem
 } from '@/components/layout/data/registry'
+import { RequireLink } from './componentDoc.styles'
 import {
   DocArticle,
   DocCallout,
@@ -31,10 +32,11 @@ export function ComponentDoc({ item }: { item: RegistryItem }) {
     .map((id) => getRegistryItem(id))
     .filter((dep): dep is RegistryItem => Boolean(dep))
 
-  // prev/next dentro da lista flat de docs
-  const flatIndex = DOCS_FLAT.findIndex((i) => i.id === `/docs/components/${item.id}` || i.id === guideHref)
-  const prev = flatIndex > 0 ? DOCS_FLAT[flatIndex - 1] : undefined
-  const next = flatIndex >= 0 && flatIndex < DOCS_FLAT.length - 1 ? DOCS_FLAT[flatIndex + 1] : undefined
+  // prev/next apenas entre páginas de componentes, na ordem do registry
+  const siblings = REGISTRY
+  const index = siblings.findIndex((i) => i.id === item.id)
+  const prevItem = index > 0 ? siblings[index - 1] : undefined
+  const nextItem = index >= 0 && index < siblings.length - 1 ? siblings[index + 1] : undefined
 
   return (
     <DocArticle>
@@ -108,8 +110,16 @@ export function ComponentDoc({ item }: { item: RegistryItem }) {
       </MaskedStack>
 
       <DocPrevNext
-        prev={prev ? { label: prev.label, href: prev.href! } : undefined}
-        next={next ? { label: next.label, href: next.href! } : undefined}
+        prev={
+          prevItem
+            ? { label: prevItem.label, href: `/docs/components/${prevItem.id}` }
+            : undefined
+        }
+        next={
+          nextItem
+            ? { label: nextItem.label, href: `/docs/components/${nextItem.id}` }
+            : undefined
+        }
       />
     </DocArticle>
   )

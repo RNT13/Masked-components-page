@@ -9,7 +9,11 @@ export type DocsNavGroup = {
 /** Ids que possuem guia dedicado — a nav aponta para o guia, não para o detalhe genérico. */
 export const COMPONENT_GUIDES: Record<string, string> = {
   'masked-sidebar': '/docs/sidebar',
-  'masked-input': '/docs/input'
+  'masked-input': '/docs/input',
+  'masked-form': '/docs/form',
+  'masked-table': '/docs/table',
+  'masked-dashboard': '/docs/dashboard',
+  'masked-command-palette': '/docs/command-palette'
 }
 
 const componentHref = (id: string) => COMPONENT_GUIDES[id] ?? `/docs/components/${id}`
@@ -47,6 +51,7 @@ export const DOCS_NAV: DocsNavGroup[] = [
     title: 'Reference',
     items: [
       { id: '/docs/hooks', label: 'Hooks', href: '/docs/hooks' },
+      { id: '/docs/troubleshooting', label: 'Troubleshooting', href: '/docs/troubleshooting' },
       { id: '/docs/utilities', label: 'Utilities', href: '/docs/utilities' },
       { id: '/docs/cli', label: 'CLI Reference', href: '/docs/cli' }
     ]
