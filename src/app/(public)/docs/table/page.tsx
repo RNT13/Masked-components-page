@@ -1,3 +1,5 @@
+'use client'
+
 import { CodeBlock } from '@/components/layout/CodeBlock/CodeBlock'
 import { DocArticle, DocHeader, DocSection, DocCallout, DocPrevNext } from '@/components/layout/Doc/Doc'
 import { DocParagraph, DocList } from '@/components/layout/Doc/Doc.styles'

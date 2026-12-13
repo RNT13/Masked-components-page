@@ -1,12 +1,10 @@
 'use client'
+
 import { CodeBlock } from "@/components/layout/CodeBlock/CodeBlock"
 import { DashboardDemo } from "@/components/layout/demos/DashboardDemo"
 import { DocArticle, DocHeader, DocSection, DocCallout, DocPrevNext } from "@/components/layout/Doc/Doc"
 import { DocParagraph, DocList } from "@/components/layout/Doc/Doc.styles"
 import { DocDemo } from "@/components/layout/DocDemo/DocDemo"
-
-
-
 
 const DASHBOARD_DEMO_CODE = `const [active, setActive] = useState('overview')
 

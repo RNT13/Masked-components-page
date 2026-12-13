@@ -1,3 +1,5 @@
+'use client'
+
 import { CodeBlock } from '@/components/layout/CodeBlock/CodeBlock'
 import { FORM_DEMO_CODE, FormDemo } from '@/components/layout/demos/FormDemo'
 import { DocArticle, DocHeader, DocSection, DocPrevNext } from '@/components/layout/Doc/Doc'
