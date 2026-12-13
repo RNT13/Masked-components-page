@@ -60,7 +60,7 @@ export function DocSub({ title, children }: { title: string; children: ReactNode
 export function DocCallout({ children }: { children: ReactNode }) {
   return (
     <MaskedAnimation trigger='scroll' variant='revealFadeInLeft' target='children'>
-      <MaskedDiv variant="outlined" colorTheme="accent" padding="md" fullWidth>
+      <MaskedDiv variant="outlined" colorTheme="primary" padding="md" fullWidth>
         <CalloutText>{children}</CalloutText>
       </MaskedDiv>
     </MaskedAnimation>

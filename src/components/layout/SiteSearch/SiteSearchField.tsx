@@ -4,11 +4,7 @@ import { useRouter } from 'next/navigation'
 import { useMemo, useRef, useState } from 'react'
 import styled from 'styled-components'
 import { MaskedInput } from '@/components/ui/MaskedInput/MaskedInput'
-import {
-  REGISTRY,
-  CATEGORY_LABELS,
-  type RegistryItem,
-} from '@/components/layout/data/registry'
+import { REGISTRY, type RegistryItem } from '@/components/layout/data/registry'
 
 const FieldWrap = styled.div<{ $full?: boolean }>`
   position: relative;
@@ -49,7 +45,8 @@ const ResultItem = styled.li`
     font-size: ${({ theme }) => theme.fontSize.sm};
     text-decoration: none;
 
-    &:hover, &:focus-visible {
+    &:hover,
+    &:focus-visible {
       background: ${({ theme }) => theme.colors.tertiaryColor};
     }
 
@@ -91,17 +88,15 @@ export function SiteSearchField({ fullWidth = false }: { fullWidth?: boolean }) 
               {state.filteredData.slice(0, 8).map((entry: RegistryItem) => (
                 <ResultItem key={entry.id}>
                   <a
-                    href={`/components/${entry.id}`}
+                    href={`/docs/components/${entry.id}`}
                     onClick={(e) => {
                       e.preventDefault()
                       setOpen(false)
-                      router.push(`/components/${entry.id}`)
+                      router.push(`/docs/components/${entry.id}`)
                     }}
                   >
                     {entry.label}
-                    <small>
-                      {CATEGORY_LABELS[entry.category]} — {entry.id}
-                    </small>
+                    <small>{entry.id}</small>
                   </a>
                 </ResultItem>
               ))}
