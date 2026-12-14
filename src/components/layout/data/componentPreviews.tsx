@@ -10,9 +10,13 @@ import { MaskedButton } from '@/components/ui/MaskedButton/MaskedButton'
 import { MaskedCards } from '@/components/ui/MaskedCards/MaskedCards'
 import { MaskedCombobox } from '@/components/ui/MaskedCombobox/MaskedCombobox'
 import { MaskedDatePicker } from '@/components/ui/MaskedDatePicker/MaskedDatePicker'
+import { MaskedDivider } from '@/components/ui/MaskedDivider/MaskedDivider'
+import { MaskedEmptyState } from '@/components/ui/MaskedEmptyState/MaskedEmptyState'
+import { MaskedFooter } from '@/components/ui/MaskedFooter/MaskedFooter'
 import { MaskedInput } from '@/components/ui/MaskedInput/MaskedInput'
 import { MaskedModal } from '@/components/ui/MaskedModal/MaskedModal'
 import { MaskedOtpInput } from '@/components/ui/MaskedOtpInput/MaskedOtpInput'
+import { MaskedPageHeader } from '@/components/ui/MaskedPageHeader/MaskedPageHeader'
 import { MaskedPagination } from '@/components/ui/MaskedPagination/MaskedPagination'
 import { MaskedProgress } from '@/components/ui/MaskedProgress/MaskedProgress'
 import { MaskedRating } from '@/components/ui/MaskedRating/MaskedRating'
@@ -22,6 +26,8 @@ import { MaskedSlider } from '@/components/ui/MaskedSlider/MaskedSlider'
 import { MaskedStack } from '@/components/ui/MaskedStack/MaskedStack'
 import { MaskedTable } from '@/components/ui/MaskedTable/MaskedTable'
 import { MaskedTabs } from '@/components/ui/MaskedTabs/MaskedTabs'
+import { MaskedAnimation } from '@/styles/MaskedAnimations'
+import { FaGithub, FaNpm, FaLinkedin } from 'react-icons/fa6'
 
 const ButtonsPreview: ComponentType = () => (
   <MaskedStack direction="row" gap="md" wrap align="center">
@@ -161,75 +167,139 @@ const AlertPreview: ComponentType = () => (
 )
 
 const ProgressPreview: ComponentType = () => (
-  <MaskedStack gap="md" fullWidth style={{ maxWidth: 320 }}>
-    <MaskedProgress value={64} label="Upload" showValue />
-    <MaskedProgress variant="circle" value={80} showValue />
+  <MaskedStack gap="md" style={{ width: '100%', maxWidth: 320 }}>
+    <MaskedProgress value={72} label="Profile completion" showValue />
+    <MaskedProgress value={40} variant="linear" label="Uploading" showValue />
   </MaskedStack>
 )
 
 const AvatarPreview: ComponentType = () => (
-  <MaskedStack direction="row" gap="md" align="center">
-    <MaskedAvatar name="Ada Lovelace" status="online" />
-    <MaskedAvatar name="Alan Turing" size="lg" />
-    <MaskedAvatar name="Grace Hopper" variant="rounded" />
+  <MaskedStack direction="row" gap="md" align="center" wrap>
+    <MaskedAvatar name="Ada Lovelace" size="lg" />
+    <MaskedAvatar name="Grace Hopper" size="md" status="online" />
+    <MaskedAvatar name="Alan Turing" size="sm" status="busy" />
   </MaskedStack>
 )
 
-const RatingPreview: ComponentType = () => (
-  <MaskedStack gap="md">
-    <MaskedRating defaultValue={4} label="Rating" />
-    <MaskedRating variant="hearts" defaultValue={3} readOnly />
-  </MaskedStack>
-)
+const RatingPreview: ComponentType = () => {
+  const [value, setValue] = useState(3)
+  return (
+    <MaskedStack gap="md">
+      <MaskedRating value={value} onChange={setValue} />
+      <MaskedRating value={4.5} readOnly size="sm" />
+    </MaskedStack>
+  )
+}
 
-const SliderPreview: ComponentType = () => (
-  <MaskedSlider
-    label="Volume"
-    defaultValue={40}
-    showValue
-    formatValue={(v) => `${v}%`}
-    style={{ maxWidth: 320 }}
-  />
-)
+const SliderPreview: ComponentType = () => {
+  const [value, setValue] = useState(40)
+  return (
+    <MaskedStack gap="md" style={{ width: '100%', maxWidth: 320 }}>
+      <MaskedSlider value={value} onChange={setValue} label="Volume" showValue />
+      <MaskedSlider value={70} disabled label="Disabled" showValue />
+    </MaskedStack>
+  )
+}
 
 const SELECT_OPTIONS = [
   { value: 'react', label: 'React' },
+  { value: 'next', label: 'Next.js' },
   { value: 'vue', label: 'Vue' },
   { value: 'svelte', label: 'Svelte' }
 ]
 
 const SelectPreview: ComponentType = () => (
-  <MaskedSelect
-    options={SELECT_OPTIONS}
-    placeholder="Pick a framework"
-    label="Framework"
-    style={{ maxWidth: 320 }}
-  />
+  <MaskedStack gap="md" style={{ width: '100%', maxWidth: 320 }}>
+    <MaskedSelect label="Framework" placeholder="Choose one" options={SELECT_OPTIONS} />
+    <MaskedSelect label="Disabled" options={SELECT_OPTIONS} disabled />
+  </MaskedStack>
 )
 
 const ComboboxPreview: ComponentType = () => (
   <MaskedCombobox
-    options={[
-      { value: 'masked-button', label: 'masked-button', keywords: ['btn'] },
-      { value: 'masked-table', label: 'masked-table', keywords: ['grid', 'data'] },
-      { value: 'masked-modal', label: 'masked-modal', keywords: ['dialog'] }
-    ]}
-    placeholder="Search components…"
-    clearable
+    label="Framework"
+    placeholder="Search frameworks…"
+    options={SELECT_OPTIONS}
     style={{ maxWidth: 320 }}
   />
 )
 
 const DatePickerPreview: ComponentType = () => (
-  <MaskedDatePicker label="Due date" clearable style={{ maxWidth: 320 }} />
+  <MaskedDatePicker label="Start date" placeholder="Pick a date" style={{ maxWidth: 320 }} />
 )
 
 const OtpPreview: ComponentType = () => (
-  <MaskedOtpInput length={6} onComplete={(v) => toast.success(`Code: ${v}`)} />
+  <MaskedStack gap="md" align="center">
+    <MaskedOtpInput length={6} onComplete={(code) => toast.info(`Code: ${code}`)} />
+  </MaskedStack>
 )
 
-const PaginationPreview: ComponentType = () => (
-  <MaskedPagination pageCount={8} defaultPage={3} />
+const PaginationPreview: ComponentType = () => {
+  const [page, setPage] = useState(3)
+  return <MaskedPagination page={page} pageCount={12} onChange={setPage} />
+}
+
+const DividerPreview: ComponentType = () => (
+  <MaskedStack gap="md" style={{ width: '100%', maxWidth: 320 }}>
+    <span>Section one</span>
+    <MaskedDivider />
+    <span>Section two</span>
+    <MaskedDivider label="or" />
+    <span>Section three</span>
+  </MaskedStack>
+)
+
+const EmptyStatePreview: ComponentType = () => (
+  <MaskedEmptyState
+    variant="search"
+    title="No results"
+    description="Try adjusting your search or filters."
+  />
+)
+
+const PageHeaderPreview: ComponentType = () => (
+  <MaskedPageHeader
+    title="Billing"
+    description="Manage invoices and payment methods."
+    breadcrumbs={
+      <>
+        <a href="#">Settings</a>
+        <span>Billing</span>
+      </>
+    }
+    actions={<MaskedButton size="sm" variant="gradient">New invoice</MaskedButton>}
+  />
+)
+
+const FooterPreview: ComponentType = () => (
+  <MaskedFooter
+    variant="columns"
+    brand={
+      <MaskedAnimation inline variant="revealFadeInLeft" trigger="scroll" once>
+        <strong>Masked Components</strong>
+      </MaskedAnimation>
+    }
+    description="Polymorphic React + TypeScript components installed into your project. Open source, no runtime dependency."
+    columns={[
+      {
+        title: 'Docs',
+        links: [
+          { label: 'Getting Started', href: '/docs/getting-started' },
+          { label: 'Installation', href: '/docs/installation' },
+          { label: 'Theming', href: '/docs/theming' },
+          { label: 'CLI Reference', href: '/docs/cli' }
+        ]
+      },
+    ]}
+    social={
+      <>
+        <MaskedButton variant="ghost" size="sm" shape="square" href="https://github.com/RNT13/masked-components" target="_blank" rel="noopener noreferrer" leftIcon={<FaGithub />} aria-label="GitHub" />
+        <MaskedButton variant="ghost" size="sm" shape="square" href="https://www.npmjs.com/package/masked-components" target="_blank" rel="noopener noreferrer" leftIcon={<FaNpm />} aria-label="npm" />
+        <MaskedButton variant="ghost" size="sm" shape="square" href="https://www.linkedin.com/in/renato-minoita/" target="_blank" rel="noopener noreferrer" leftIcon={<FaLinkedin />} aria-label="LinkedIn" />
+      </>
+    }
+    copyright={`© 2026 RNT Projects. All rights reserved.`}
+  />
 )
 
 export const COMPONENT_PREVIEWS: Record<string, ComponentType> = {
@@ -252,5 +322,9 @@ export const COMPONENT_PREVIEWS: Record<string, ComponentType> = {
   'masked-combobox': ComboboxPreview,
   'masked-date-picker': DatePickerPreview,
   'masked-otp': OtpPreview,
-  'masked-pagination': PaginationPreview
+  'masked-pagination': PaginationPreview,
+  'masked-divider': DividerPreview,
+  'masked-empty-state': EmptyStatePreview,
+  'masked-page-header': PageHeaderPreview,
+  'masked-footer': FooterPreview
 }

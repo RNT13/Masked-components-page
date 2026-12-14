@@ -3,6 +3,7 @@ export type RegistryCategory = 'foundations' | 'layout' | 'page' | 'marketing' |
 export type PropDoc = {
   name: string
   type: string
+  required?: boolean
   default?: string
   description: string
 }
