@@ -10,6 +10,11 @@ export function PropTable({ props }: { props: PropDoc[] }) {
       columns={[
         { key: 'name', header: 'Prop', sortable: true, rowHeader: true },
         { key: 'type', header: 'Type' },
+        {
+          key: 'required',
+          header: 'Required',
+          cell: (r) => (r.required ? 'Yes' : '—')
+        },
         { key: 'default', header: 'Default', cell: (r) => r.default ?? '—' },
         { key: 'description', header: 'Description' }
       ]}

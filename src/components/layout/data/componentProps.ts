@@ -1,4 +1,6 @@
-export const componentProps = {
+import type { PropDoc } from '@/components/layout/data/registry'
+
+export const COMPONENT_PROPS: Record<string, PropDoc[]> = {
   // src/components/layout/data/componentProps.ts — acrescentar ao COMPONENT_PROPS
 
   'masked-select': [

@@ -18,6 +18,19 @@ export const ArticleBody = styled.div`
   gap: ${({ theme }) => theme.spacing.md};
 `
 
+export const DocSubBlock = styled.div`
+  display: grid;
+  gap: ${({ theme }) => theme.spacing.sm};
+  margin-top: ${({ theme }) => theme.spacing.md};
+`
+
+export const DocSubTitle = styled.h3`
+  color: ${({ theme }) => theme.colors.textColor};
+  font-size: ${({ theme }) => theme.fontSize.lg};
+  font-weight: ${({ theme }) => theme.fontWeight.semibold};
+  letter-spacing: -0.01em;
+`
+
 export const DocParagraph = styled.p`
   color: ${({ theme }) => theme.colors.textColor};
   font-size: ${({ theme }) => theme.fontSize.md};
