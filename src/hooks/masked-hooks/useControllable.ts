@@ -1,15 +1,15 @@
-import { useCallback, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 
 /**
- * useControllable — padrão controlado/não-controlado (mesmo modelo do React).  
+ * useControllable — padrão controlado/não-controlado (mesmo modelo do React).
  *
- * - `value` definido → componente controlado: o valor vem da prop e `setValue`  
- *   apenas dispara `onChange` (o pai decide se atualiza).  
- * - `value` undefined → não-controlado: o estado interno manda, inicializado  
- *   com `defaultValue`.  
+ * - `value` definido → componente controlado: o valor vem da prop e `setValue`
+ *   apenas dispara `onChange` (o pai decide se atualiza).
+ * - `value` undefined → não-controlado: o estado interno manda, inicializado
+ *   com `defaultValue`.
  *
- * Elimina o padrão `value ?? internal` + `if (!isControlled) setInternal(...)`  
- * repetido nas variants de input.  
+ * Elimina o padrão `value ?? internal` + `if (!isControlled) setInternal(...)`
+ * repetido nas variants de input.
  */
 export function useControllable<T>({
   value,
@@ -25,7 +25,9 @@ export function useControllable<T>({
 
   /* onChange estável: sempre chama a versão mais recente sem re-criar setValue */
   const onChangeRef = useRef(onChange)
-  onChangeRef.current = onChange
+  useEffect(() => {
+    onChangeRef.current = onChange
+  })
 
   const current = isControlled ? (value as T) : internal
 

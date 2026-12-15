@@ -13,19 +13,15 @@ export interface UseFocusTrapOptions {
 }
 
 /**
- * useFocusTrap — prende Tab/Shift+Tab dentro de `containerRef` enquanto `active`.  
+ * useFocusTrap — prende Tab/Shift+Tab dentro de `containerRef` enquanto `active`.
  *
- * Consolida as implementações inline de Popup, Drawer e Modal:  
- * - foco inicial no primeiro focável (ou em `initialFocus`);  
- * - Tab no último → primeiro; Shift+Tab no primeiro → último;  
- * - sem focáveis: preventDefault + foco no container;  
- * - cleanup devolve o foco ao elemento ativo anterior.  
+ * Consolida as implementações inline de Popup, Drawer e Modal:
+ * - foco inicial no primeiro focável (ou em `initialFocus`);
+ * - Tab no último → primeiro; Shift+Tab no primeiro → último;
+ * - sem focáveis: preventDefault + foco no container;
+ * - cleanup devolve o foco ao elemento ativo anterior.
  */
-export function useFocusTrap(
-  containerRef: RefObject<HTMLElement | null>,
-  active: boolean,
-  options: UseFocusTrapOptions = {}
-): void {
+export function useFocusTrap(containerRef: RefObject<HTMLElement | null>, active: boolean, options: UseFocusTrapOptions = {}): void {
   const { initialFocus, restoreFocus = true, filter } = options
 
   useEffect(() => {
