@@ -61,7 +61,7 @@ export default function DocsHooks() {
       </DocCallout>
 
       <DocPrevNext
-        prev={{ label: 'Sidebar', href: '/docs/sidebar' }}
+        prev={{ label: 'Choosing components', href: '/docs/choosing' }}
         next={{ label: 'Utilities', href: '/docs/utilities' }}
       />
     </DocArticle>

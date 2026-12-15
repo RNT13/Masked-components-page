@@ -45,7 +45,7 @@ export default function DocsPresets() {
       </DocSection>
       <DocPrevNext
         prev={{ label: 'Providers', href: '/docs/providers' }}
-        next={{ label: 'Sidebar', href: '/docs/sidebar' }}
+        next={{ label: 'Choosing components', href: '/docs/choosing' }}
       />
     </DocArticle>
   )
