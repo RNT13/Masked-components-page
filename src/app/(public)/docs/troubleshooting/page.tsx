@@ -1,5 +1,7 @@
 'use client'
 
+import Link from 'next/link'
+
 import { CodeBlock } from '@/components/layout/CodeBlock/CodeBlock'
 import {
   DocArticle,
@@ -59,7 +61,7 @@ export default function TroubleshootingPage() {
           The <code>search</code> variant of <code>MaskedInput</code> only renders filter chips
           when <code>filterField</code> + <code>filterLabels</code> are provided, and sort options
           when <code>sortOptions</code> is set. See the{' '}
-          <a href="/docs/input">Input guide</a> for the full contract.
+          <Link href="/docs/components/masked-input/">Input docs</Link> for the full contract.
         </DocParagraph>
       </DocSection>
 

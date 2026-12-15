@@ -2,6 +2,8 @@
 
 import { useState, type ComponentType } from 'react'
 import { toast } from '@/components/ui/MaskedToaster'
+import { FormDemo } from '@/components/layout/demos/FormDemo'
+import { DashboardDemo } from '@/components/layout/demos/DashboardDemo'
 import { MaskedAnimation } from '@/styles/MaskedAnimations'
 import { MaskedAccordion } from '@/components/ui/MaskedAccordion/MaskedAccordion'
 import { MaskedAlert } from '@/components/ui/MaskedAlert/MaskedAlert'
@@ -728,5 +730,7 @@ export const COMPONENT_PREVIEWS: Record<string, ComponentType> = {
   'masked-empty-state': EmptyStatePreview,
   'masked-stepper': StepperPreview,
   'masked-drawer': DrawerPreview,
-  'masked-popup': PopupPreview
+  'masked-popup': PopupPreview,
+  'masked-form': FormDemo,
+  'masked-dashboard': DashboardDemo
 }

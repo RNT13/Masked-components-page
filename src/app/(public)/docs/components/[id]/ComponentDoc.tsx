@@ -5,7 +5,6 @@ import { CodeBlock } from '@/components/layout/CodeBlock/CodeBlock'
 import { COMPONENT_PREVIEWS } from '@/components/layout/data/componentPreviews'
 import { COMPONENT_USAGE } from '@/components/layout/data/componentUsage'
 import { COMPONENT_DOCS } from '@/components/layout/data/componentDocs'
-import { COMPONENT_GUIDES } from '@/components/layout/data/docsNav'
 import {
   CATEGORY_LABELS,
   getRegistryItem,
@@ -46,7 +45,6 @@ export function ComponentDoc({ item }: { item: RegistryItem }) {
   const Preview = COMPONENT_PREVIEWS[item.id]
   const usage = COMPONENT_USAGE[item.id]
   const props = COMPONENT_PROPS[item.id]
-  const guideHref = COMPONENT_GUIDES[item.id]
   const docSections = COMPONENT_DOCS[item.id] ?? []
 
   const related = (item.requires ?? [])
@@ -188,25 +186,11 @@ export function ComponentDoc({ item }: { item: RegistryItem }) {
         </MaskedAnimation>
       )}
 
-      {guideHref && (
-        <MaskedAnimation variant='revealFadeInLeft' trigger='scroll' delay={0.3}>
-          <DocCallout>
-            This entry has a dedicated guide —{' '}
-            <a href={guideHref}>read the full {item.label} guide</a>.
-          </DocCallout>
-        </MaskedAnimation>
-      )}
-
       <MaskedAnimation variant='revealFadeInLeft' trigger='scroll' delay={0.35}>
         <MaskedStack direction="row" gap="md">
           <MaskedButton variant="outline" href="/components">
             Back to catalog
           </MaskedButton>
-          {guideHref && (
-            <MaskedButton variant="ghost" href={guideHref}>
-              Read the guide
-            </MaskedButton>
-          )}
         </MaskedStack>
       </MaskedAnimation>
 

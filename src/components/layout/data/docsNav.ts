@@ -6,17 +6,7 @@ export type DocsNavGroup = {
   items: SidebarItem[]
 }
 
-/** Ids que possuem guia dedicado — a nav aponta para o guia, não para o detalhe genérico. */
-export const COMPONENT_GUIDES: Record<string, string> = {
-  'masked-sidebar': '/docs/sidebar',
-  'masked-input': '/docs/input',
-  'masked-form': '/docs/form',
-  'masked-table': '/docs/table',
-  'masked-dashboard': '/docs/dashboard',
-  'masked-command-palette': '/docs/command-palette'
-}
-
-const componentHref = (id: string) => COMPONENT_GUIDES[id] ?? `/docs/components/${id}`
+const componentHref = (id: string) => `/docs/components/${id}`
 
 /** Ordem das categorias na sidebar. */
 const CATEGORY_ORDER: RegistryCategory[] = ['core', 'layout', 'page', 'forms', 'app', 'marketing', 'foundations', 'hooks', 'preset']
