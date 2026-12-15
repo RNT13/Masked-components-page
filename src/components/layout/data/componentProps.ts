@@ -95,6 +95,27 @@ export const COMPONENT_PROPS: Record<string, PropDoc[]> = {
     { name: 'disabled', type: 'boolean', description: 'Renders only the trigger.' },
     { name: 'tokens', type: 'MaskedPopoverTokens', description: 'bg, fg, border, radius, shadow, padding overrides.' }
   ],
+  'masked-link': [
+    { name: 'href', type: 'string', required: true, description: 'Destination URL.' },
+    { name: 'variant', type: "'default' | 'muted' | 'button'", default: "'default'", description: 'Visual style of the link.' },
+    { name: 'underline', type: "'always' | 'hover' | 'none'", default: "'hover'", description: 'Underline behavior.' },
+    { name: 'external', type: 'boolean', default: 'false', description: 'Adds target="_blank" rel="noopener noreferrer" and external indicator.' },
+    { name: 'disabled', type: 'boolean', default: 'false', description: 'Renders a non-navigable <span> with aria-disabled.' },
+    { name: 'linkComponent', type: 'ComponentType', description: 'Overrides the provider linkComponent for this instance.' },
+    { name: 'colorTheme', type: 'string', description: 'Named colorTheme from the registry.' }
+  ],
+  'masked-image': [
+    { name: 'src', type: 'string', required: true, description: 'Image source URL.' },
+    { name: 'alt', type: 'string', required: true, description: 'Alternative text (required for accessibility).' },
+    { name: 'width / height', type: 'number', description: 'Dimensions; forwarded to imageComponent when injected.' },
+    { name: 'fill', type: 'boolean', default: 'false', description: 'next/image-style fill mode (requires injected component).' },
+    { name: 'sizes', type: 'string', description: 'Responsive sizes hint, forwarded to imageComponent.' },
+    { name: 'priority', type: 'boolean', default: 'false', description: 'Forces loading="eager" and forwards priority.' },
+    { name: 'loading', type: "'lazy' | 'eager'", default: "'lazy'", description: 'Native loading attribute.' },
+    { name: 'fallback', type: 'string | ReactNode', description: 'Fallback src or content rendered on error (no loop).' },
+    { name: 'imageComponent', type: 'ComponentType', description: 'Overrides the provider imageComponent for this instance.' },
+    { name: 'radius / shadow / objectFit', type: 'string', description: 'Visual tokens applied to the wrapper.' }
+  ],
   'masked-empty-state': [
     { name: 'title', type: 'ReactNode', required: true, description: 'Heading content.' },
     { name: 'variant', type: "'default' | 'compact' | 'error' | 'search'", default: "'default'", description: 'Situation preset.' },

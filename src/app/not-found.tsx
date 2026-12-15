@@ -1,7 +1,7 @@
 'use client'
 
-import Link from 'next/link'
 import styled from 'styled-components'
+import { MaskedButton } from '@/components/ui/MaskedButton/MaskedButton'
 
 const NotFoundContainer = styled.div`
   display: flex;
@@ -31,26 +31,15 @@ const NotFoundContainer = styled.div`
   }
 `
 
-const BackButton = styled(Link)`
-  background-color: ${({ theme }) => theme.colors.accentColor};
-  color: ${({ theme }) => theme.colors.basePureWhite?.base ?? '#fff'};
-  padding: 12px 24px;
-  border-radius: 8px;
-  text-decoration: none;
-  transition: filter 0.2s ease;
-
-  &:hover {
-    filter: brightness(1.15);
-  }
-`
-
 export default function NotFound() {
   return (
     <NotFoundContainer>
       <h1>404</h1>
       <h2>Page not found</h2>
       <p>The page you are looking for does not exist or was moved.</p>
-      <BackButton href="/">Back to home</BackButton>
+      <MaskedButton variant="default" href="/">
+        Back to home
+      </MaskedButton>
     </NotFoundContainer>
   )
 }
