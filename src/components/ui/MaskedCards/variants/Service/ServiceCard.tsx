@@ -60,6 +60,7 @@ export function ServiceCard({
     >  
       {image ? (  
         <ServiceMedia>  
+          {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={image} alt={imageAlt ?? title} />  
           {badge ? <ServiceBadge>{badge}</ServiceBadge> : null}  
         </ServiceMedia>  

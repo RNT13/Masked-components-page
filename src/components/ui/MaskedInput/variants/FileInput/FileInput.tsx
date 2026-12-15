@@ -1,17 +1,17 @@
 /**
- * FileInput  
+ * FileInput
  *
- * Upload com preview, drag-and-drop e dois modos:  
- * - fileMode="local": o arquivo vai no submit do formulário  
- * - fileMode="remote" (ou "cloudinary", legado): sobe via uploadHandler  
+ * Upload com preview, drag-and-drop e dois modos:
+ * - fileMode="local": o arquivo vai no submit do formulário
+ * - fileMode="remote" (ou "cloudinary", legado): sobe via uploadHandler
  *
- * Upload injetável:  
- * - props.uploadHandler(file) => Promise<{ url: string }> — qualquer backend  
- * - sem uploadHandler + cloudName/uploadPreset → fallback Cloudinary (retrocompatível)  
+ * Upload injetável:
+ * - props.uploadHandler(file) => Promise<{ url: string }> — qualquer backend
+ * - sem uploadHandler + cloudName/uploadPreset → fallback Cloudinary (retrocompatível)
  *
- * Imagem de preview e notificações são injetáveis:  
- * - props.imageComponent ou <MaskedConfigProvider config={{ imageComponent }}>, fallback <img>  
- * - props.onError/onSuccess ou callbacks do provider, fallback silencioso  
+ * Imagem de preview e notificações são injetáveis:
+ * - props.imageComponent ou <MaskedConfigProvider config={{ imageComponent }}>, fallback <img>
+ * - props.onError/onSuccess ou callbacks do provider, fallback silencioso
  */
 
 'use client'
@@ -202,13 +202,13 @@ export function FileInput(props: Props) {
       props.uploadHandler ??
       (props.cloudName && props.uploadPreset
         ? (file: File) =>
-            cloudinaryUpload(file, props.cloudName as string, props.uploadPreset as string)
+          cloudinaryUpload(file, props.cloudName as string, props.uploadPreset as string)
         : undefined)
 
     if (!handler) {
       notifyError(
         props.uploadConfigMessage ??
-          'Configuração de upload ausente (passe uploadHandler ou cloudName/uploadPreset)'
+        'Configuração de upload ausente (passe uploadHandler ou cloudName/uploadPreset)'
       )
       return
     }

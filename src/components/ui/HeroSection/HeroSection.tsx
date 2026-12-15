@@ -1,6 +1,6 @@
 'use client'
 
-import { useCallback, useRef, useState } from 'react'
+import { useCallback } from 'react'
 import { FiCheck, FiCopy, FiTerminal } from 'react-icons/fi'
 import { MaskedBadge } from '@/components/ui/MaskedBadge/MaskedBadge'
 import { MaskedButton } from '@/components/ui/MaskedButton/MaskedButton'
@@ -10,6 +10,7 @@ import { MaskedInput } from '@/components/ui/MaskedInput/MaskedInput'
 import { MaskedSection } from '@/components/ui/MaskedSection/MaskedSection'
 import { MaskedStack } from '@/components/ui/MaskedStack/MaskedStack'
 import { toast } from '@/components/ui/MaskedToaster/toast'
+import { useClipboard } from '@/hooks/masked-hooks/useClipboard'
 import { MaskedAnimation } from '@/styles/MaskedAnimations/MaskedAnimation'
 import {
   Eyebrow,
@@ -26,42 +27,17 @@ import { MaskedGrid } from '../MaskedGrid/MaskedGrid'
 
 const COMMAND = 'npx masked-components'
 
-async function copyCommand(): Promise<boolean> {
-  try {
-    await navigator.clipboard.writeText(COMMAND)
-    return true
-  } catch {
-    try {
-      const ta = document.createElement('textarea')
-      ta.value = COMMAND
-      ta.style.position = 'fixed'
-      ta.style.opacity = '0'
-      document.body.appendChild(ta)
-      ta.select()
-      const ok = document.execCommand('copy')
-      ta.remove()
-      return ok
-    } catch {
-      return false
-    }
-  }
-}
-
 export default function HeroSection() {
-  const [copied, setCopied] = useState(false)
-  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const { copy, copied } = useClipboard()
 
   const handleCopy = useCallback(async () => {
-    const ok = await copyCommand()
+    const ok = await copy(COMMAND)
     if (ok) {
-      setCopied(true)
       toast.success('Copied to clipboard')
-      if (timerRef.current) clearTimeout(timerRef.current)
-      timerRef.current = setTimeout(() => setCopied(false), 2000)
     } else {
       toast.error('Could not copy — select and copy manually')
     }
-  }, [])
+  }, [copy])
 
   return (
     <MaskedSection paddingY="4xl" contained={false}>

@@ -44,7 +44,8 @@ export const DOCS_NAV: DocsNavGroup[] = [
     items: [
       { id: '/docs/theming', label: 'Theming', href: '/docs/theming' },
       { id: '/docs/providers', label: 'Providers', href: '/docs/providers' },
-      { id: '/docs/presets', label: 'Presets', href: '/docs/presets' }
+      { id: '/docs/presets', label: 'Presets', href: '/docs/presets' },
+      { id: '/docs/choosing', label: 'Choosing components', href: '/docs/choosing' }
     ]
   },
   {

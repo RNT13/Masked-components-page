@@ -117,13 +117,23 @@ export function MaskedDrawer({
   const vars = {
     ...(themeVars?.base
       ? {
-          '--mc-drawer-panel-bg': themeVars.base,
-          '--mc-drawer-panel-fg': themeVars.onBase ?? readableTextOn(themeVars.base)
-        }
+        '--mc-drawer-panel-bg': themeVars.base,
+        '--mc-drawer-panel-fg': themeVars.onBase ?? readableTextOn(themeVars.base)
+      }
       : {}),
     ...(tokens?.overlayBg ? { '--mc-drawer-overlay-bg': tokens.overlayBg } : {}),
     ...(tokens?.panelBg ? { '--mc-drawer-panel-bg': tokens.panelBg } : {})
   } as CSSProperties
+
+  /*
+   * Não renderiza nada enquanto o drawer nunca foi aberto.
+   * Além de evitar um dialog duplicado e inerte no DOM, isso impede
+   * hydration mismatch: o Portal renderiza inline no servidor e em
+   * document.body no cliente — com o conteúdo sempre presente, as duas
+   * árvores divergem (foi o que causou o erro no MaskedSidebar, que
+   * renderiza os itens de nav uma segunda vez dentro do drawer mobile).
+   */
+  if (!visible) return null
 
   const content = (
     <>

@@ -15,7 +15,6 @@ export type RegistryItem = {
   category: RegistryCategory
   requires?: string[]
   preset?: boolean
-  props?: PropDoc[]
 }
 
 export const CATEGORY_LABELS: Record<RegistryCategory, string> = {
@@ -127,7 +126,7 @@ export const REGISTRY: RegistryItem[] = [
     id: 'masked-sidebar',
     label: 'Masked Sidebar',
     category: 'page',
-    description: 'Side navigation with collapse and Drawer mobile mode: fixed, inline, floating, minimal.',
+    description: 'Side navigation with collapse and Drawer mobile mode: fixed, inline, floating, minimal, solid, glass, rail.',
     requires: ['masked-themes', 'masked-config', 'masked-drawer']
   },
   {
@@ -300,18 +299,7 @@ export const REGISTRY: RegistryItem[] = [
     label: 'Masked Modal',
     category: 'app',
     description: 'WAI-ARIA modal dialog (focus trap, scroll lock): sm, md, lg, full.',
-    requires: ['masked-themes', 'masked-config', 'masked-primitives'],
-    props: [
-      { name: 'open', type: 'boolean', description: 'Controls visibility.' },
-      { name: 'onClose', type: '() => void', description: 'Called on close request (Escape, overlay, close button).' },
-      { name: 'title', type: 'ReactNode', description: 'Accessible title (aria-labelledby).' },
-      { name: 'size', type: "'sm' | 'md' | 'lg' | 'full'", default: "'md'", description: 'Panel size.' },
-      { name: 'variant', type: "'dialog' | 'alert'", default: "'dialog'", description: "'alert' = alertdialog with restrictive defaults." },
-      { name: 'closeOnOverlay', type: 'boolean', default: 'true', description: 'Close on overlay click (false in alert).' },
-      { name: 'closeOnEscape', type: 'boolean', default: 'true', description: 'Close with Escape (false in alert).' },
-      { name: 'colorTheme', type: 'ColorThemeName', description: 'Registered palette key.' },
-      { name: 'tokens', type: 'ModalTokenOverrides', description: 'Granular --mc-modal-* overrides.' }
-    ]
+    requires: ['masked-themes', 'masked-config', 'masked-primitives']
   },
   {
     id: 'masked-select',
@@ -339,31 +327,14 @@ export const REGISTRY: RegistryItem[] = [
     label: 'Masked Tabs',
     category: 'app',
     description: 'WAI-ARIA tabs with roving tabindex: line, pills, enclosed, vertical.',
-    requires: ['masked-themes', 'masked-config', 'masked-primitives'],
-    props: [
-      { name: 'items', type: 'TabItem[]', description: 'Tabs: { id, label, content, icon?, disabled? }.' },
-      { name: 'variant', type: "'line' | 'pills' | 'enclosed' | 'vertical'", default: "'line'", description: 'Tab appearance.' },
-      { name: 'value', type: 'string', description: 'Selected tab (controlled).' },
-      { name: 'defaultValue', type: 'string', description: 'Initial tab (uncontrolled).' },
-      { name: 'onChange', type: '(id: string) => void', description: 'Selection callback.' },
-      { name: 'activation', type: "'automatic' | 'manual'", default: "'automatic'", description: 'Arrow-key behavior.' },
-      { name: 'lazy', type: 'boolean', description: 'Render only the active panel.' }
-    ]
+    requires: ['masked-themes', 'masked-config', 'masked-primitives']
   },
   {
     id: 'masked-accordion',
     label: 'Masked Accordion',
     category: 'app',
     description: 'WAI-ARIA accordion, controlled or not: default, boxed, separated.',
-    requires: ['masked-themes'],
-    props: [
-      { name: 'items', type: 'AccordionItem[]', description: '{ id, title, content, disabled? }.' },
-      { name: 'variant', type: "'default' | 'boxed' | 'separated'", default: "'default'", description: 'Appearance.' },
-      { name: 'multiple', type: 'boolean', default: 'false', description: 'Allow several open items.' },
-      { name: 'collapsible', type: 'boolean', default: 'true', description: 'Allow closing the open item (single mode).' },
-      { name: 'value', type: 'string[]', description: 'Open ids (controlled).' },
-      { name: 'headingLevel', type: '2 | 3 | 4', default: '3', description: 'Heading level wrapping each button.' }
-    ]
+    requires: ['masked-themes']
   },
   {
     id: 'masked-pagination',
@@ -507,8 +478,7 @@ export const REGISTRY: RegistryItem[] = [
     id: 'masked-hooks',
     label: 'Masked Hooks',
     category: 'hooks',
-    description:
-      'useDebounce, useLocalStorage, useMediaQuery, useScrollToTop, useControllable, useClipboard, useToggle, useDisclosure, usePrevious, usePagination, useInView.'
+    description: 'useDebounce, useLocalStorage, useMediaQuery, useScrollToTop, useControllable, useClipboard, u'
   },
   {
     id: 'masked-hooks-next',
