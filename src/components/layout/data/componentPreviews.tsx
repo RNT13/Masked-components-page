@@ -30,6 +30,7 @@ import { MaskedGrid } from '@/components/ui/MaskedGrid/MaskedGrid'
 import { MaskedHeader } from '@/components/ui/MaskedHeader/MaskedHeader'
 import { MaskedHero } from '@/components/ui/MaskedHero/MaskedHero'
 import { MaskedInput } from '@/components/ui/MaskedInput/MaskedInput'
+import { MaskedLink } from '@/components/ui/MaskedLink/MaskedLink'
 import { MaskedLogoCloud } from '@/components/ui/MaskedLogoCloud/MaskedLogoCloud'
 import { MaskedModal } from '@/components/ui/MaskedModal/MaskedModal'
 import { MaskedNewsletter } from '@/components/ui/MaskedNewsletter/MaskedNewsletter'
@@ -56,6 +57,7 @@ import { MaskedTeam } from '@/components/ui/MaskedTeam/MaskedTeam'
 import { MaskedTestimonials } from '@/components/ui/MaskedTestimonials/MaskedTestimonials'
 import { MaskedTooltip } from '@/components/ui/MaskedTooltip/MaskedTooltip'
 import { MaskedUserMenu } from '@/components/ui/MaskedUserMenu/MaskedUserMenu'
+import { MaskedImage } from '@/components/ui/MaskedImage/MaskedImage'
 
 const ButtonsPreview: ComponentType = () => (
   <MaskedStack direction="row" gap="md" wrap align="center">
@@ -95,6 +97,45 @@ const InputPreview: ComponentType = () => (
     <MaskedInput variant="password" label="Password" />
   </MaskedStack>
 )
+
+function LinkPreview() {
+  return (
+    <MaskedStack direction="column" gap="sm">
+      <MaskedLink href="/docs">Internal link</MaskedLink>
+      <MaskedLink href="https://github.com/RNT13/masked-components-cli" external>
+        External link
+      </MaskedLink>
+      <MaskedLink href="/docs" variant="muted" underline="always">
+        Muted with permanent underline
+      </MaskedLink>
+      <MaskedLink href="/docs" disabled>
+        Disabled link
+      </MaskedLink>
+    </MaskedStack>
+  )
+}
+
+function ImagePreview() {
+  return (
+    <MaskedStack direction="row" gap="md" wrap>
+      <MaskedImage
+        src="https://picsum.photos/seed/masked/320/200"
+        alt="Random demo image"
+        width={320}
+        height={200}
+        radius="md"
+      />
+      <MaskedImage
+        src="https://invalid.example/broken.png"
+        alt="Fallback demo"
+        width={320}
+        height={200}
+        radius="md"
+        fallback={<MaskedEmptyState title="Image unavailable" variant='compact' />}
+      />
+    </MaskedStack>
+  )
+}
 
 const ToasterPreview: ComponentType = () => (
   <MaskedStack direction="row" gap="md" wrap>
@@ -459,8 +500,8 @@ const HeaderPreview: ComponentType = () => (
     actions={
       <>
         <MaskedStack direction="row" gap="md">
-          <a href="#docs">Docs</a>
-          <a href="#blog">Blog</a>
+          <MaskedLink href="#docs">Docs</MaskedLink>
+          <MaskedLink href="#blog">Blog</MaskedLink>
         </MaskedStack>
         <MaskedButton variant="default" size="sm" onClick={() => toast('Sign in')}>Sign in</MaskedButton>
       </>
@@ -495,7 +536,7 @@ const ShellPreview: ComponentType = () => (
       <MaskedHeader
         variant="static"
         brand={<strong>Acme</strong>}
-        actions={<a href="#docs">Docs</a>}
+        actions={<MaskedLink href="#docs">Docs</MaskedLink>}
       />
     }
     footer={<MaskedFooter variant="simple" copyright="© 2026 Acme" />}
@@ -683,6 +724,8 @@ export const COMPONENT_PREVIEWS: Record<string, ComponentType> = {
   'masked-themes': ThemesPreview,
   'masked-skeleton': SkeletonPreview,
   'masked-input': InputPreview,
+  'masked-link': LinkPreview,
+  'masked-image': ImagePreview,
   'masked-toaster': ToasterPreview,
   'masked-cards': CardsPreview,
   'masked-modal': ModalPreview,

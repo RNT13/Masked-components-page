@@ -467,6 +467,20 @@ export const REGISTRY: RegistryItem[] = [
     requires: ['masked-input', 'masked-config']
   },
   {
+    id: 'masked-link',
+    label: 'Masked Link',
+    category: 'core',
+    description: 'Standalone text link with variants, underline control, external-link affordance and linkComponent injection.',
+    requires: ['masked-config']
+  },
+  {
+    id: 'masked-image',
+    label: 'Masked Image',
+    category: 'core',
+    description: 'Standalone image with lazy loading, fallback handling and imageComponent injection (next/image compatible).',
+    requires: ['masked-config']
+  },
+  {
     id: 'masked-toaster',
     label: 'Masked Toaster',
     category: 'core',

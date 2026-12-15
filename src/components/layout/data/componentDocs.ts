@@ -308,6 +308,66 @@ import { MaskedButton } from '@/components/ui/MaskedButton/MaskedButton'
     }
   ],
 
+  'masked-link': [
+    {
+      title: 'MaskedLink vs MaskedButton variant="link"',
+      body: 'Both render anchors, but they serve different purposes. MaskedLink is a textual link — inline, inherits surrounding typography, no button chrome. MaskedButton variant="link" is a button-styled action that keeps button semantics (sizes, icons, loading).',
+      subsections: [
+        {
+          title: 'Use MaskedLink when',
+          list: [
+            'The link lives inside a paragraph or text flow',
+            'You want it to inherit the surrounding font size and weight',
+            'It is pure navigation — no action semantics needed'
+          ]
+        },
+        {
+          title: 'Use MaskedButton variant="link" when',
+          list: [
+            'The element triggers an action (submit, open, toggle) that happens to navigate',
+            'You need button features: `size`, `leftIcon`/`rightIcon`, `loading`, `disabled`',
+            'It sits in a toolbar or button group where alignment with other buttons matters'
+          ]
+        }
+      ],
+      callout: 'Both resolve `linkComponent` from `MaskedConfigProvider` — in a Next.js app they render `next/link` automatically.'
+    },
+    {
+      title: 'Router integration',
+      body: 'With `MaskedConfigProvider`, every MaskedLink renders your `linkComponent`. Without a provider it renders a plain `<a>`.',
+      code: {
+        title: 'tsx',
+        snippet: `<MaskedConfigProvider linkComponent={NextLink}>
+  <App />
+</MaskedConfigProvider>
+
+// per-instance override still wins:
+<MaskedLink href="/docs" linkComponent={NextLink}>Docs</MaskedLink>`
+      }
+    }
+  ],
+
+  'masked-image': [
+    {
+      title: 'Framework-agnostic image component',
+      body: 'Renders a native `<img>` by default. With `MaskedConfigProvider` (or the `imageComponent` prop) it renders your framework image component — `next/image` props like `fill`, `sizes` and `priority` are forwarded.',
+      code: {
+        title: 'tsx',
+        snippet: `<MaskedConfigProvider imageComponent={NextImage}>
+  <App />
+</MaskedConfigProvider>`
+      }
+    },
+    {
+      title: 'Fallback handling',
+      list: [
+        '`fallback` as string — swaps `src` once on error, no loop',
+        '`fallback` as ReactNode — renders the node instead of the image',
+        'No fallback — renders `null` on error'
+      ]
+    }
+  ],
+
   'masked-table': [
     {
       title: 'Minimal',

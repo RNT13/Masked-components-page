@@ -1,9 +1,9 @@
 'use client'
 
-import { useRouter } from 'next/navigation'
 import { useMemo, useRef, useState } from 'react'
 import styled from 'styled-components'
 import { MaskedInput } from '@/components/ui/MaskedInput/MaskedInput'
+import { MaskedLink } from '@/components/ui/MaskedLink/MaskedLink'
 import { REGISTRY, type RegistryItem } from '@/components/layout/data/registry'
 
 const FieldWrap = styled.div<{ $full?: boolean }>`
@@ -58,7 +58,6 @@ const ResultItem = styled.li`
 `
 
 export function SiteSearchField({ fullWidth = false }: { fullWidth?: boolean }) {
-  const router = useRouter()
   const [open, setOpen] = useState(false)
   const wrapRef = useRef<HTMLDivElement>(null)
 
@@ -87,17 +86,14 @@ export function SiteSearchField({ fullWidth = false }: { fullWidth?: boolean }) 
             <ResultsList role="listbox">
               {state.filteredData.slice(0, 8).map((entry: RegistryItem) => (
                 <ResultItem key={entry.id}>
-                  <a
+                  <MaskedLink
                     href={`/docs/components/${entry.id}`}
-                    onClick={(e) => {
-                      e.preventDefault()
-                      setOpen(false)
-                      router.push(`/docs/components/${entry.id}`)
-                    }}
+                    underline="none"
+                    onClick={() => setOpen(false)}
                   >
                     {entry.label}
                     <small>{entry.id}</small>
-                  </a>
+                  </MaskedLink>
                 </ResultItem>
               ))}
             </ResultsList>

@@ -1,7 +1,5 @@
 'use client'
 
-import Link from 'next/link'
-
 import { CodeBlock } from '@/components/layout/CodeBlock/CodeBlock'
 import {
   DocArticle,
@@ -11,6 +9,7 @@ import {
   DocSection
 } from '@/components/layout/Doc/Doc'
 import { DocParagraph } from '@/components/layout/Doc/Doc.styles'
+import { MaskedLink } from '@/components/ui/MaskedLink/MaskedLink'
 
 export default function TroubleshootingPage() {
   return (
@@ -61,19 +60,20 @@ export default function TroubleshootingPage() {
           The <code>search</code> variant of <code>MaskedInput</code> only renders filter chips
           when <code>filterField</code> + <code>filterLabels</code> are provided, and sort options
           when <code>sortOptions</code> is set. See the{' '}
-          <Link href="/docs/components/masked-input/">Input docs</Link> for the full contract.
+          <MaskedLink href="/docs/components/masked-input/">Input docs</MaskedLink> for the full
+          contract.
         </DocParagraph>
       </DocSection>
 
       <DocCallout>
         Still stuck? Open an issue at{' '}
-        <a
+        <MaskedLink
           href="https://github.com/RNT13/masked-components-cli/issues"
           target="_blank"
           rel="noopener noreferrer"
         >
           github.com/RNT13/masked-components-cli
-        </a>{' '}
+        </MaskedLink>{' '}
         with the CLI version (<code>npx masked-components --version</code>) and the entry id.
       </DocCallout>
 
